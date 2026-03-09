@@ -50,7 +50,9 @@
     footerMount.innerHTML = `
       <footer class="site-footer" data-reveal>
         <div class="wrap footer-grid">
-          <img src="${rootPrefix}/assets/main-logo.webp" alt="Moroz Logistik">
+          <a class="footer-brand" href="${homeHref}" aria-label="Zur Startseite">
+            <img src="${rootPrefix}/assets/main-logo.webp" alt="Moroz Logistik">
+          </a>
           <nav>
             <a href="${homeHref}#about">Uber uns</a>
             <a href="${homeHref}#services">Leistungen</a>
