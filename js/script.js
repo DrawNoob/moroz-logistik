@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const startAutoSlide = () => {
       stopAutoSlide();
       if (isMobileReview()) return;
-      reviewTimer = window.setInterval(nextReview, 4500);
+      reviewTimer = window.setInterval(nextReview, 10000);
     };
 
     const restartAutoSlide = () => {
