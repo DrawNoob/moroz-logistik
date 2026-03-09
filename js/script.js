@@ -169,6 +169,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const faqList = document.getElementById('faqList');
+  if (faqList) {
+    const faqItems = Array.from(faqList.querySelectorAll('.faq-item'));
+    faqItems.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        faqItems.forEach((node) => {
+          node.classList.remove('is-open');
+          const nodeBtn = node.querySelector('.faq-question');
+          if (nodeBtn) nodeBtn.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
   const reviewSlider = document.getElementById('reviewSlider');
   if (reviewSlider) {
     const reviewTrack = document.getElementById('reviewTrack');

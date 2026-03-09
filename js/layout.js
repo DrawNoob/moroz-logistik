@@ -48,6 +48,76 @@
   }
 
   const footerMount = document.getElementById('siteFooterMount');
+  if (!document.getElementById('siteFaqMount') && footerMount) {
+    footerMount.insertAdjacentHTML(
+      'beforebegin',
+      `
+      <section class="section site-faq" id="siteFaqMount" data-reveal>
+        <div class="wrap">
+          <div class="section-head">
+            <p>FAQ</p>
+            <h2>Haufige Fragen</h2>
+          </div>
+          <div class="faq-list" id="faqList">
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Wie schnell erhalten wir eine Ruckmeldung?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>In der Regel melden wir uns kurzfristig nach Eingang Ihrer Anfrage und besprechen den passenden Termin mit Ihnen.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Arbeiten Sie nur in Frankfurt?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Unser Schwerpunkt ist Frankfurt am Main, das Rhein-Main-Gebiet und der Landkreis Offenbach. Auf Anfrage fahren wir auch weitere Strecken.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Welche Leistungen bietet Moroz Logistik an?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Wir bieten Umzuge, Entrumpelung, Entsorgung, Wohnungsruckfuhrung sowie zusatzliche Reparatur- und Wochenendtermine.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Gibt es auch Termine am Wochenende?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Ja, wir bieten flexible und kurzfristige Termine auch am Wochenende an, wenn es fur Ihren Auftrag notwendig ist.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Wie erreichen wir Sie am schnellsten?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Am schnellsten per Telefon unter +49 157 31344930 oder uber die Anfrageformulare auf der Website.</p>
+              </div>
+            </article>
+          </div>
+          <div class="faq-links">
+            <a href="${pagesPrefix}/umzuge.html">Umzugsservice</a>
+            <a href="${pagesPrefix}/entsorgung.html">Entsorgung</a>
+            <a href="${pagesPrefix}/wohnung.html">Wohnungsruckfuhrung</a>
+            <a href="${pagesPrefix}/reparatur.html">Reparaturservice</a>
+            <a href="${pagesPrefix}/contact-us.html">Kontakt</a>
+          </div>
+        </div>
+      </section>
+      `
+    );
+  }
+
   if (footerMount) {
     footerMount.innerHTML = `
       <footer class="site-footer" data-reveal>
@@ -61,8 +131,11 @@
             <a href="${pagesPrefix}/contact-us.html">Kontakt</a>
           </nav>
           <div>
+            <strong>Moroz Logistik</strong>
+            <a href="https://maps.app.goo.gl/3iskuomr4TjrBiTU9" target="_blank" rel="noopener">Baumertstrasse 17, 60386 Frankfurt am Main</a>
             <a href="tel:+4915731344930">+49 157 31344930</a>
             <a href="mailto:MorozLogistik@gmail.com">MorozLogistik@gmail.com</a>
+            <span>Erreichbar: 24/7</span>
             <a href="${pagesPrefix}/impressum.html">Impressum</a>
             <a href="${pagesPrefix}/datenschutz.html">Datenschutz</a>
           </div>

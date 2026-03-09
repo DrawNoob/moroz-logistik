@@ -50,6 +50,49 @@
     sameAs: []
   };
 
+  const faqEntities = [
+    {
+      "@type": "Question",
+      name: "Wie schnell erhalten wir eine Ruckmeldung?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In der Regel melden wir uns kurzfristig nach Eingang Ihrer Anfrage und besprechen den passenden Termin mit Ihnen."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Arbeiten Sie nur in Frankfurt?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Unser Schwerpunkt ist Frankfurt am Main, das Rhein-Main-Gebiet und der Landkreis Offenbach. Auf Anfrage fahren wir auch weitere Strecken."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Welche Leistungen bietet Moroz Logistik an?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Wir bieten Umzuge, Entrumpelung, Entsorgung, Wohnungsruckfuhrung sowie zusatzliche Reparatur- und Wochenendtermine."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Gibt es auch Termine am Wochenende?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Ja, wir bieten flexible und kurzfristige Termine auch am Wochenende an, wenn es fur Ihren Auftrag notwendig ist."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Wie erreichen wir Sie am schnellsten?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Am schnellsten per Telefon unter +49 157 31344930 oder uber die Anfrageformulare auf der Website."
+      }
+    }
+  ];
+
   const pageDefs = {
     "/index.html": {
       type: "WebPage",
@@ -214,6 +257,12 @@
       }))
     });
   }
+
+  graph.push({
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    mainEntity: faqEntities
+  });
 
   const ldNode = document.createElement("script");
   ldNode.type = "application/ld+json";
