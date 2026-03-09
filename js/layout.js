@@ -75,7 +75,10 @@
     document.body.insertAdjacentHTML(
       "beforeend",
       `
-      <button class="floating-cta js-open-lead-form" type="button" aria-label="Schnellanfrage offnen">Anfrage</button>
+      <button class="floating-cta js-open-lead-form" type="button" aria-label="Schnellanfrage offnen">
+        <span class="floating-cta-dot" aria-hidden="true"></span>
+        Kostenlose Anfrage
+      </button>
       <div class="lead-popup" id="leadPopup" aria-hidden="true">
         <div class="lead-popup-overlay" data-lead-close></div>
         <div class="lead-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="leadPopupTitle">
