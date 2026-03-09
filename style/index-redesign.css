@@ -1404,6 +1404,62 @@ img {
   }
 }
 
+@media (max-width: 860px) {
+  .section-head h2 {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 10vw, 3.2rem);
+    line-height: 1.02;
+  }
+
+  .hero-sub {
+    font-size: 0.96rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-panel {
+    padding: 18px;
+  }
+
+  .quote-form {
+    padding: 14px;
+  }
+
+  .step h3 {
+    font-size: 1.15rem;
+  }
+
+  .option-grid,
+  .option-grid.two-cols,
+  .stack-row,
+  .final-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .step-controls {
+    justify-content: stretch;
+  }
+
+  .step-controls button {
+    flex: 1;
+    min-height: 42px;
+  }
+
+  .floating-cta {
+    display: none;
+  }
+}
+
 /* Legacy Pages: redesign compatibility */
 .main-header-container {
   position: sticky;

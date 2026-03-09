@@ -3,15 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Moroz Logistik - Umzuge, Entrumpelung und Haushaltsauflosungen in Frankfurt und Umgebung.">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Moroz Logistik in Frankfurt: Umzuege, Entruempelung, Entsorgung und Wohnungsrueckfuehrung. Schnelle Anfrage und transparente Preise.">
   <link rel="canonical" href="https://moroz-logistik.com/">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moroz Logistik">
+  <meta property="og:title" content="Moroz Logistik - Umzuege, Entruempelung & Entsorgung in Frankfurt">
+  <meta property="og:description" content="Moroz Logistik in Frankfurt: Umzuege, Entruempelung, Entsorgung und Wohnungsrueckfuehrung. Schnelle Anfrage und transparente Preise.">
+  <meta property="og:url" content="https://moroz-logistik.com/">
+  <meta property="og:image" content="https://moroz-logistik.com/assets/main-logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moroz Logistik - Umzuege, Entruempelung & Entsorgung in Frankfurt">
+  <meta name="twitter:description" content="Moroz Logistik in Frankfurt: Umzuege, Entruempelung, Entsorgung und Wohnungsrueckfuehrung. Schnelle Anfrage und transparente Preise.">
+  <meta name="twitter:image" content="https://moroz-logistik.com/assets/main-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style/main.css">
   <link rel="stylesheet" href="style/index-redesign.css">
-  <title>Moroz Logistik - Umzuge und Entrumpelungen in Frankfurt</title>
+  <title>Moroz Logistik - Umzuege, Entruempelung & Entsorgung in Frankfurt</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-502S2KWN9G"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -107,7 +117,7 @@
             <div class="stack-row final-fields">
               <label class="input-line"><span>Name</span><input type="text" name="FullName" required></label>
               <label class="input-line"><span>E-Mail</span><input type="email" name="YourEmail"></label>
-              <label class="input-line"><span>Telefon</span><input type="text" name="PhoneNumber" required></label>
+              <label class="input-line"><span>Telefon</span><input type="text" name="PhoneNumber" inputmode="numeric" pattern="[0-9]{8,15}" minlength="8" maxlength="15" required></label>
             </div>
           </div>
 
@@ -243,12 +253,7 @@
   <script src="js/layout.js"></script>
   <script src="js/structured-data.js"></script>
   <script src="js/script.js"></script>
-  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
   <script>
-    (function() {
-      emailjs.init('diEz9U4pmHMQHB9dx');
-    })();
-
     let currentStep = 0;
     const steps = document.querySelectorAll('.step');
     const nextBtn = document.getElementById('nextBtn');

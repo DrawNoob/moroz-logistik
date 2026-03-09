@@ -90,7 +90,7 @@
             </label>
             <label>
               <span>Mobilnummer</span>
-              <input type="tel" name="mobile" required>
+              <input type="tel" name="mobile" inputmode="numeric" pattern="[0-9]{8,15}" minlength="8" maxlength="15" required>
             </label>
             <label>
               <span>Kommentar</span>

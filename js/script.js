@@ -1,77 +1,18 @@
-async function resizeImage(file, maxSizeInKB, maxWidth) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = function(event) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
+const isSubpagePath = window.location.pathname.toLowerCase().includes('/pages/');
+const mailEndpoint = isSubpagePath ? '../send-mail.php' : 'send-mail.php';
 
-        let width = img.width;
-        let height = img.height;
-        if (width > maxWidth) {
-          height *= maxWidth / width;
-          width = maxWidth;
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-
-        const maxFileSize = maxSizeInKB * 1024;
-        let quality = 1;
-        let resizedDataUrl;
-
-        const compressImage = () => {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, width, height);
-          resizedDataUrl = canvas.toDataURL('image/jpeg', quality);
-          quality -= 0.1;
-          return resizedDataUrl.length <= maxFileSize;
-        };
-
-        let isCompressed = compressImage();
-        while (!isCompressed && quality > 0) {
-          isCompressed = compressImage();
-        }
-
-        if (!isCompressed) {
-          reject(new Error('Cannot resize image below the specified size.'));
-          return;
-        }
-
-        fetch(resizedDataUrl)
-          .then((res) => res.blob())
-          .then((blob) => resolve(new File([blob], file.name, { type: 'image/jpeg' })))
-          .catch(reject);
-      };
-      img.onerror = reject;
-      img.src = event.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function uploadImage(imageFile) {
-  const apiKey = '64268e112b3233e2c5fd8233252c1a65';
-  const formData = new FormData();
-  formData.append('image', imageFile);
-
-  const response = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+async function sendFormToServer(formData) {
+  const response = await fetch(mailEndpoint, {
     method: 'POST',
     body: formData
   });
 
-  if (!response.ok) {
-    throw new Error('Failed to upload image: ' + response.statusText);
+  const result = await response.json().catch(() => ({ success: false }));
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Senden fehlgeschlagen');
   }
 
-  const data = await response.json();
-  if (!data || !data.data || !data.data.url) {
-    throw new Error('Invalid response from image upload service');
-  }
-
-  return data.data.url;
+  return result;
 }
 
 async function sendEmail() {
@@ -79,36 +20,21 @@ async function sendEmail() {
   if (!form) return;
 
   const formData = new FormData(form);
-  const formObj = {};
-
-  const imageFile = formData.get('uploadPhotos');
-
-  if (imageFile && imageFile.size > 0) {
-    try {
-      const resizedImage = await resizeImage(imageFile, 45, 400);
-      const imageUrl = await uploadImage(resizedImage);
-      formObj.uploadPhotos = imageUrl;
-    } catch (error) {
-      alert('Foto konnte nicht verarbeitet werden. Bitte erneut versuchen.');
-      return;
-    }
+  const phone = String(formData.get('PhoneNumber') || '').trim();
+  if (!/^\d{8,15}$/.test(phone)) {
+    alert('Bitte Telefonnummer nur mit Ziffern eingeben.');
+    return;
   }
+  formData.append('form_source', 'main_multistep');
 
-  formData.forEach((value, key) => {
-    if (key !== 'uploadPhotos') {
-      formObj[key] = value;
-    }
-  });
-
-  emailjs.send('service_emailjs_dn', 'template_x0xmahc', formObj)
-    .then(() => {
-      const modal = document.getElementById('successModal');
-      if (modal) modal.style.display = 'flex';
-      form.reset();
-    })
-    .catch(() => {
-      alert('Senden fehlgeschlagen. Bitte erneut versuchen.');
-    });
+  try {
+    await sendFormToServer(formData);
+    const modal = document.getElementById('successModal');
+    if (modal) modal.style.display = 'flex';
+    form.reset();
+  } catch (error) {
+    alert('Senden fehlgeschlagen. Bitte erneut versuchen.');
+  }
 }
 
 const formNode = document.getElementById('multiStepForm');
@@ -211,19 +137,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     leadForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const formData = new FormData(leadForm);
-      const fullName = String(formData.get('fullName') || '').trim();
-      const mobile = String(formData.get('mobile') || '').trim();
-      const comment = String(formData.get('comment') || '').trim();
+      const fullName = String(leadForm.fullName.value || '').trim();
+      const mobile = String(leadForm.mobile.value || '').trim();
+      const comment = String(leadForm.comment.value || '').trim();
       if (!fullName || !mobile) return;
+      if (!/^\d{8,15}$/.test(mobile)) {
+        alert('Bitte Mobilnummer nur mit Ziffern eingeben.');
+        return;
+      }
 
-      const subject = encodeURIComponent(`Neue Anfrage von ${fullName}`);
-      const body = encodeURIComponent(
-        `FullName: ${fullName}\nMobilnummer: ${mobile}\nKommentar: ${comment || '-'}\nQuelle: Website Popup-Form`
-      );
-      window.location.href = `mailto:drawnoob@gmail.com?subject=${subject}&body=${body}`;
-      closeLeadPopup();
-      leadForm.reset();
+      const popupData = new FormData();
+      popupData.append('fullName', fullName);
+      popupData.append('PhoneNumber', mobile);
+      popupData.append('comment', comment);
+      popupData.append('form_source', 'popup_quick');
+
+      sendFormToServer(popupData)
+        .then(() => {
+          closeLeadPopup();
+          leadForm.reset();
+          const modal = document.getElementById('successModal');
+          if (modal) {
+            modal.style.display = 'flex';
+          } else {
+            alert('Anfrage gesendet. Wir melden uns kurzfristig.');
+          }
+        })
+        .catch(() => {
+          alert('Senden fehlgeschlagen. Bitte erneut versuchen.');
+        });
     });
   }
 
