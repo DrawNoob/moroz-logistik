@@ -1188,6 +1188,102 @@ img {
   transform: scaleX(1);
 }
 
+/* Footer redesign */
+.site-footer {
+  border-top: 1px solid rgba(92, 219, 144, 0.26);
+  background:
+    radial-gradient(circle at 10% 0, rgba(62, 146, 102, 0.15), transparent 36%),
+    linear-gradient(180deg, #141516 0%, #0f1011 100%);
+  padding: 44px 0 20px;
+}
+
+.footer-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.footer-brand-col,
+.footer-nav-col,
+.footer-contact-col {
+  border: 1px solid #2d3135;
+  background: linear-gradient(155deg, rgba(35, 36, 39, 0.74), rgba(19, 20, 22, 0.95));
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 100%;
+  font-size: 0.94rem;
+}
+
+.footer-brand-col p {
+  margin-top: 12px;
+  color: #bcc6d0;
+  font-size: 0.92rem;
+}
+
+.footer-action {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(92, 219, 144, 0.45);
+  background: linear-gradient(120deg, rgba(54, 208, 132, 0.22), rgba(154, 252, 100, 0.16));
+  color: #edf6ef !important;
+  font-weight: 700;
+}
+
+.footer-nav-col h4,
+.footer-contact-col h4 {
+  margin-bottom: 8px;
+  color: #eef4fb;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-badges {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-badges span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #345945;
+  background: rgba(54, 208, 132, 0.12);
+  color: #dff3e8;
+  font-size: 0.74rem;
+}
+
+.site-footer .footer-grid img {
+  width: 112px;
+  padding: 5px 8px;
+}
+
+.footer-bottom {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #2a2d31;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-bottom span {
+  color: #aeb7c1;
+  font-size: 0.86rem;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 14px;
+}
+
 .success-modal {
   position: fixed;
   inset: 0;
@@ -1466,6 +1562,11 @@ img {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1505,6 +1606,11 @@ img {
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-legal {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .floating-cta {

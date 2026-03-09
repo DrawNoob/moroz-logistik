@@ -122,20 +122,34 @@
     footerMount.innerHTML = `
       <footer class="site-footer" data-reveal>
         <div class="wrap footer-grid">
-          <a class="footer-brand" href="${homeHref}" aria-label="Zur Startseite">
-            <img src="${rootPrefix}/assets/main-logo.webp" alt="Moroz Logistik">
-          </a>
-          <nav>
+          <div class="footer-brand-col">
+            <a class="footer-brand" href="${homeHref}" aria-label="Zur Startseite">
+              <img src="${rootPrefix}/assets/main-logo.webp" alt="Moroz Logistik">
+            </a>
+            <p>Umzuge, Entruempelung und Entsorgung in Frankfurt am Main und Umgebung.</p>
+            <a class="footer-action js-open-lead-form" href="#lead-form">Kostenlose Anfrage</a>
+          </div>
+          <nav class="footer-nav-col" aria-label="Footer Navigation">
+            <h4>Navigation</h4>
             <a href="${homeHref}#about">Uber uns</a>
             <a href="${homeHref}#services">Leistungen</a>
+            <a href="${homeHref}#gallery">Galerie</a>
             <a href="${pagesPrefix}/contact-us.html">Kontakt</a>
           </nav>
-          <div>
-            <strong>Moroz Logistik</strong>
-            <a href="https://maps.app.goo.gl/3iskuomr4TjrBiTU9" target="_blank" rel="noopener">Baumertstrasse 17, 60386 Frankfurt am Main</a>
+          <div class="footer-contact-col">
+            <h4>Kontakt</h4>
             <a href="tel:+4915731344930">+49 157 31344930</a>
             <a href="mailto:MorozLogistik@gmail.com">MorozLogistik@gmail.com</a>
-            <span>Erreichbar: 24/7</span>
+            <a href="https://maps.app.goo.gl/3iskuomr4TjrBiTU9" target="_blank" rel="noopener">Baumertstrasse 17, 60386 Frankfurt am Main</a>
+            <div class="footer-badges">
+              <span>24/7 erreichbar</span>
+              <span>Frankfurt & Umgebung</span>
+            </div>
+          </div>
+        </div>
+        <div class="wrap footer-bottom">
+          <span>&copy; ${new Date().getFullYear()} Moroz Logistik</span>
+          <div class="footer-legal">
             <a href="${pagesPrefix}/impressum.html">Impressum</a>
             <a href="${pagesPrefix}/datenschutz.html">Datenschutz</a>
           </div>
