@@ -176,6 +176,143 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const reviewSlider = document.getElementById('reviewSlider');
+  if (reviewSlider) {
+    const reviewTrack = document.getElementById('reviewTrack');
+    const reviewDotsWrap = document.getElementById('reviewDots');
+    const reviewPrevBtn = reviewSlider.querySelector('.review-prev');
+    const reviewNextBtn = reviewSlider.querySelector('.review-next');
+    const reviewCards = reviewTrack ? Array.from(reviewTrack.querySelectorAll('.review-card')) : [];
+    let reviewIndex = 0;
+    let reviewTimer = null;
+
+    const getPerView = () => {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 1020) return 2;
+      return 3;
+    };
+
+    const isMobileReview = () => window.innerWidth <= 640;
+
+    const getStepWidth = () => {
+      if (!reviewCards.length) return 0;
+      const gap = parseFloat(window.getComputedStyle(reviewTrack).gap || '0');
+      return reviewCards[0].getBoundingClientRect().width + gap;
+    };
+
+    const getMaxIndex = () => Math.max(0, reviewCards.length - getPerView());
+
+    const buildDots = () => {
+      if (!reviewDotsWrap) return;
+      const count = getMaxIndex() + 1;
+      reviewDotsWrap.innerHTML = '';
+      for (let i = 0; i < count; i += 1) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'review-dot';
+        dot.setAttribute('aria-label', `Bewertung ${i + 1}`);
+        dot.addEventListener('click', () => {
+          reviewIndex = i;
+          renderReviewSlider();
+          restartAutoSlide();
+        });
+        reviewDotsWrap.appendChild(dot);
+      }
+    };
+
+    const renderReviewSlider = () => {
+      const maxIndex = getMaxIndex();
+      const stepWidth = getStepWidth();
+      if (reviewIndex > maxIndex) reviewIndex = maxIndex;
+      if (reviewIndex < 0) reviewIndex = 0;
+      if (reviewTrack) reviewTrack.style.transform = `translateX(${-reviewIndex * stepWidth}px)`;
+      if (reviewPrevBtn) reviewPrevBtn.disabled = reviewIndex === 0;
+      if (reviewNextBtn) reviewNextBtn.disabled = reviewIndex === maxIndex;
+      if (reviewDotsWrap) {
+        Array.from(reviewDotsWrap.children).forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === reviewIndex);
+        });
+      }
+    };
+
+    const nextReview = () => {
+      const maxIndex = getMaxIndex();
+      reviewIndex = reviewIndex >= maxIndex ? 0 : reviewIndex + 1;
+      renderReviewSlider();
+    };
+
+    const prevReview = () => {
+      const maxIndex = getMaxIndex();
+      reviewIndex = reviewIndex <= 0 ? maxIndex : reviewIndex - 1;
+      renderReviewSlider();
+    };
+
+    const stopAutoSlide = () => {
+      if (!reviewTimer) return;
+      window.clearInterval(reviewTimer);
+      reviewTimer = null;
+    };
+
+    const startAutoSlide = () => {
+      stopAutoSlide();
+      if (isMobileReview()) return;
+      reviewTimer = window.setInterval(nextReview, 4500);
+    };
+
+    const restartAutoSlide = () => {
+      startAutoSlide();
+    };
+
+    if (reviewPrevBtn) {
+      reviewPrevBtn.addEventListener('click', () => {
+        prevReview();
+        restartAutoSlide();
+      });
+    }
+
+    if (reviewNextBtn) {
+      reviewNextBtn.addEventListener('click', () => {
+        nextReview();
+        restartAutoSlide();
+      });
+    }
+
+    reviewSlider.addEventListener('mouseenter', stopAutoSlide);
+    reviewSlider.addEventListener('mouseleave', startAutoSlide);
+    reviewSlider.addEventListener('focusin', stopAutoSlide);
+    reviewSlider.addEventListener('focusout', startAutoSlide);
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const reviewViewport = reviewSlider.querySelector('.review-viewport');
+    if (reviewViewport) {
+      reviewViewport.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      reviewViewport.addEventListener('touchend', (event) => {
+        touchEndX = event.changedTouches[0].clientX;
+        const deltaX = touchStartX - touchEndX;
+        if (Math.abs(deltaX) < 40) return;
+        if (deltaX > 0) {
+          nextReview();
+        } else {
+          prevReview();
+        }
+        restartAutoSlide();
+      }, { passive: true });
+    }
+
+    window.addEventListener('resize', () => {
+      buildDots();
+      renderReviewSlider();
+    });
+
+    buildDots();
+    renderReviewSlider();
+    startAutoSlide();
+  }
+
   const revealNodes = document.querySelectorAll('[data-reveal]');
   if (revealNodes.length) {
     revealNodes.forEach((node, index) => {

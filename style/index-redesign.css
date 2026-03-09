@@ -844,6 +844,120 @@ img {
   color: var(--muted);
 }
 
+.review-slider {
+  margin-top: 24px;
+  position: relative;
+  padding: 0px;
+  overflow: visible;
+}
+
+.review-viewport {
+  overflow: hidden;
+}
+
+.review-track {
+  display: flex;
+  gap: 14px;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.review-card {
+  min-width: calc((100% - 28px) / 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  padding: 20px;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.review-head h4 {
+  color: var(--accent);
+}
+
+.review-head time {
+  font-size: 0.78rem;
+  color: #d3dae2;
+  background: linear-gradient(145deg, rgba(43, 43, 45, 0.75), rgba(24, 24, 25, 0.96));
+  border: 1px solid #3d3d3d;
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.review-phone {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: #8edeb4;
+  letter-spacing: 0.03em;
+}
+
+.review-card p:not(.review-phone) {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.review-nav {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #444;
+  background: rgba(20, 20, 20, 0.9);
+  color: #eaf1f8;
+  font-size: 1.2rem;
+  z-index: 2;
+}
+
+.review-prev {
+  left: -56px;
+}
+
+.review-next {
+  right: -56px;
+}
+
+.review-nav:hover {
+  border-color: #67ce93;
+  box-shadow: 0 0 0 3px rgba(103, 206, 147, 0.2);
+}
+
+.review-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.review-dots {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.review-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  background: #56606b;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.review-dot.active {
+  width: 22px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 42px 0 54px;
@@ -1020,6 +1134,10 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .review-card {
+    min-width: calc((100% - 14px) / 2);
+  }
+
   .gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1043,9 +1161,24 @@ img {
   .stack-row,
   .final-fields,
   .service-grid,
-  .review-grid,
-  .gallery {
+  .review-grid {
     grid-template-columns: 1fr;
+  }
+
+  .review-slider {
+    padding: 0;
+  }
+
+  .review-card {
+    min-width: 100%;
+  }
+
+  .review-nav {
+    display: none;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .step-controls {
