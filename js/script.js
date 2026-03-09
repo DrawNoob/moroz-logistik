@@ -128,6 +128,54 @@ if (closeModalBtn) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+  const mobileDrawerLinks = mobileDrawer ? mobileDrawer.querySelectorAll('a') : [];
+
+  if (mobileMenuBtn && mobileDrawer) {
+    const closeDrawer = () => {
+      mobileMenuBtn.classList.remove('is-active');
+      mobileDrawer.classList.remove('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('menu-open');
+    };
+
+    const openDrawer = () => {
+      mobileMenuBtn.classList.add('is-active');
+      mobileDrawer.classList.add('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileDrawer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('menu-open');
+    };
+
+    const toggleDrawer = () => {
+      if (mobileDrawer.classList.contains('is-open')) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    };
+
+    mobileMenuBtn.addEventListener('click', toggleDrawer);
+    if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeDrawer);
+
+    mobileDrawerLinks.forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!mobileDrawer.classList.contains('is-open')) return;
+      if (mobileDrawer.contains(event.target) || mobileMenuBtn.contains(event.target)) return;
+      closeDrawer();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeDrawer();
+    });
+  }
+
   const revealNodes = document.querySelectorAll('[data-reveal]');
   if (revealNodes.length) {
     revealNodes.forEach((node, index) => {
