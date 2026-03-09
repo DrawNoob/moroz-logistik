@@ -872,12 +872,23 @@ img {
 
 .review-head {
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: space-between;
   gap: 10px;
 }
 
-.review-head h4 {
+.review-author {
+  display: grid;
+  gap: 8px;
+}
+
+.review-meta {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.review-author h4 {
   color: var(--accent);
 }
 
@@ -891,8 +902,17 @@ img {
   white-space: nowrap;
 }
 
+.review-rate {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1;
+  padding-right: 5px;
+  color: #ffd676;
+  letter-spacing: 0.03em;
+}
+
 .review-phone {
-  margin-top: 8px;
+  margin: 0;
   font-size: 0.86rem;
   color: #8edeb4;
   letter-spacing: 0.03em;
