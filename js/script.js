@@ -19,8 +19,38 @@ async function sendEmail() {
   const form = document.getElementById('multiStepForm');
   if (!form) return;
 
+  const requiredGroups = new Set();
+  const requiredFields = Array.from(form.querySelectorAll('[required]'));
+  const firstInvalid = requiredFields.find((field) => {
+    if (field.type === 'radio') {
+      if (requiredGroups.has(field.name)) return false;
+      requiredGroups.add(field.name);
+      const groupChecked = form.querySelector(`input[type="radio"][name="${field.name}"]:checked`);
+      return !groupChecked;
+    }
+    return !field.checkValidity();
+  });
+
+  if (firstInvalid) {
+    const invalidStep = firstInvalid.closest('.step');
+    const allSteps = Array.from(form.querySelectorAll('.step'));
+    const invalidStepIndex = invalidStep ? allSteps.indexOf(invalidStep) : -1;
+    if (invalidStepIndex >= 0 && typeof showStep === 'function') {
+      if (typeof currentStep !== 'undefined') currentStep = invalidStepIndex;
+      showStep(invalidStepIndex);
+    }
+    firstInvalid.reportValidity();
+    firstInvalid.focus();
+    return;
+  }
+
   const formData = new FormData(form);
+  const fullName = String(formData.get('FullName') || '').trim();
   const phone = String(formData.get('PhoneNumber') || '').trim();
+  if (!fullName) {
+    alert('Bitte Name eingeben.');
+    return;
+  }
   if (!/^\d{8,15}$/.test(phone)) {
     alert('Bitte Telefonnummer nur mit Ziffern eingeben.');
     return;
@@ -39,11 +69,38 @@ async function sendEmail() {
 
 const formNode = document.getElementById('multiStepForm');
 if (formNode) {
+  formNode.noValidate = true;
   formNode.addEventListener('submit', (event) => {
     event.preventDefault();
     sendEmail();
   });
 }
+
+window.validateQuoteStep = function validateQuoteStep(stepIndex) {
+  const form = document.getElementById('multiStepForm');
+  if (!form) return true;
+
+  const steps = Array.from(form.querySelectorAll('.step'));
+  const step = steps[stepIndex];
+  if (!step) return true;
+
+  const requiredGroups = new Set();
+  const requiredFields = Array.from(step.querySelectorAll('[required]'));
+  const firstInvalid = requiredFields.find((field) => {
+    if (field.type === 'radio') {
+      if (requiredGroups.has(field.name)) return false;
+      requiredGroups.add(field.name);
+      const groupChecked = step.querySelector(`input[type="radio"][name="${field.name}"]:checked`);
+      return !groupChecked;
+    }
+    return !field.checkValidity();
+  });
+
+  if (!firstInvalid) return true;
+  firstInvalid.reportValidity();
+  firstInvalid.focus();
+  return false;
+};
 
 const closeModalBtn = document.getElementById('closeModal');
 if (closeModalBtn) {

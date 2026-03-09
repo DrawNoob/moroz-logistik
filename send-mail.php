@@ -33,7 +33,8 @@ if ($phone === '') {
   $phone = val('mobile');
 }
 
-$email = val('YourEmail');
+$emailInput = val('YourEmail');
+$email = filter_var($emailInput, FILTER_VALIDATE_EMAIL) ? $emailInput : '';
 $comment = val('comment');
 $formSource = val('form_source');
 
@@ -61,37 +62,65 @@ if (!preg_match('/^\d{8,15}$/', $phone)) {
 
 $to = 'drawnooblive@gmail.com';
 $subject = 'Neue Anfrage - Moroz Logistik';
+$isPopupLead = ($formSource === 'popup_quick');
+if ($isPopupLead) {
+  $subject = 'Neue Schnellanfrage - Moroz Logistik';
+} elseif ($formSource !== '') {
+  $subject = 'Neue Anfrage [' . $formSource . '] - Moroz Logistik';
+}
 
-$lines = [
-  'Neue Anfrage von der Website',
-  '--------------------------------',
-  'Quelle: ' . ($formSource !== '' ? $formSource : 'unknown'),
-  'Name: ' . $fullName,
-  'Telefon: ' . $phone,
-  'E-Mail: ' . ($email !== '' ? $email : '-'),
-  'Kommentar: ' . ($comment !== '' ? $comment : '-'),
-  '',
-  'Formular-Antworten:',
-  'Groesse Auftrag: ' . ($answers['question1'] !== '' ? $answers['question1'] : '-'),
-  'Leistung: ' . ($answers['question2'] !== '' ? $answers['question2'] : '-'),
-  'Immobilie: ' . ($answers['question3'] !== '' ? $answers['question3'] : '-'),
-  'Stockwerk: ' . ($answers['question4-1'] !== '' ? $answers['question4-1'] : '-'),
-  'Aufzug: ' . ($answers['question5'] !== '' ? $answers['question5'] : '-'),
-  '',
-  'Zeit: ' . date('Y-m-d H:i:s'),
-  'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown')
-];
+if ($isPopupLead) {
+  $lines = [
+    'MOROZ LOGISTIK - SCHNELLANFRAGE',
+    '================================',
+    'Name: ' . $fullName,
+    'Telefon: ' . $phone,
+    'Kommentar: ' . ($comment !== '' ? $comment : '-'),
+    '--------------------------------',
+    'Zeit: ' . date('Y-m-d H:i:s'),
+    'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown')
+  ];
+} else {
+  $lines = [
+    'MOROZ LOGISTIK - WEBSITE ANFRAGE',
+    '=================================',
+    'Name: ' . $fullName,
+    'Telefon: ' . $phone,
+    'E-Mail: ' . ($email !== '' ? $email : '-'),
+    'Kommentar: ' . ($comment !== '' ? $comment : '-'),
+    '',
+    'DETAILS AUS DEM FORMULAR:',
+    '- Groesse Auftrag: ' . ($answers['question1'] !== '' ? $answers['question1'] : '-'),
+    '- Leistung: ' . ($answers['question2'] !== '' ? $answers['question2'] : '-'),
+    '- Immobilie: ' . ($answers['question3'] !== '' ? $answers['question3'] : '-'),
+    '- Stockwerk: ' . ($answers['question4-1'] !== '' ? $answers['question4-1'] : '-'),
+    '- Aufzug: ' . ($answers['question5'] !== '' ? $answers['question5'] : '-'),
+    '',
+    'Quelle: ' . ($formSource !== '' ? $formSource : 'unknown'),
+    'Zeit: ' . date('Y-m-d H:i:s'),
+    'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown')
+  ];
+}
 
 $message = implode("\r\n", $lines);
 
-$host = preg_replace('/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'moroz-logistik.com');
-$from = 'noreply@' . $host;
+$fromDomain = 'moroz-logistik.com';
+$from = 'noreply@' . $fromDomain;
+$messageId = sprintf('<%s@%s>', str_replace('.', '', uniqid('', true)), $fromDomain);
 
 $headers = [
   'MIME-Version: 1.0',
+  'Date: ' . date(DATE_RFC2822),
+  'Message-ID: ' . $messageId,
+  'X-Mailer: PHP/' . PHP_VERSION,
   'From: Moroz Logistik <' . $from . '>',
-  'Reply-To: ' . ($email !== '' ? $email : $to)
 ];
+
+if ($email !== '') {
+  $headers[] = 'Reply-To: ' . $email;
+} else {
+  $headers[] = 'Reply-To: ' . $to;
+}
 
 $hasAttachment = isset($_FILES['uploadPhotos']) && is_uploaded_file($_FILES['uploadPhotos']['tmp_name']);
 
@@ -136,10 +165,12 @@ if ($hasAttachment) {
   $body .= $content . "\r\n";
   $body .= "--{$boundary}--";
 
-  $ok = mail($to, $subject, $body, implode("\r\n", $headers));
+  $headersText = implode("\r\n", $headers);
+  $ok = mail($to, $subject, $body, $headersText);
 } else {
   $headers[] = 'Content-Type: text/plain; charset=UTF-8';
-  $ok = mail($to, $subject, $message, implode("\r\n", $headers));
+  $headersText = implode("\r\n", $headers);
+  $ok = mail($to, $subject, $message, $headersText);
 }
 
 if (!$ok) {

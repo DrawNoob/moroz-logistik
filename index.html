@@ -61,9 +61,9 @@
     <section class="section about" id="about" data-reveal>
       <div class="wrap split">
         <div>
-          <h2>Wir sind ein Team fur schwierige Auftrage.</h2>
-          <p>Ob Umzug, Nachlass oder komplette Haushaltsauflosung: wir planen sauber, arbeiten schnell und hinterlassen alles besenrein.</p>
-          <p>Unser Fokus ist simpel: klare Kommunikation, faire Preise und saubere Ausfuhrung.</p>
+          <h2>Entsorgung ist unser Schwerpunkt in Frankfurt.</h2>
+          <p>Ob Keller, Wohnung, Nachlass oder Gewerbeflache: wir sortieren, tragen ab, laden sicher und entsorgen fachgerecht.</p>
+          <p>Sie bekommen klare Preise, schnelle Termine und eine besenreine Ubergabe ohne Stress.</p>
         </div>
         <img src="./assets/truck.webp" alt="Moroz Logistik Truck">
       </div>
@@ -77,7 +77,7 @@
           <h2>In 2 Minuten Anfrage senden</h2>
         </div>
 
-        <form id="multiStepForm" class="quote-form" enctype="multipart/form-data">
+        <form id="multiStepForm" class="quote-form" enctype="multipart/form-data" novalidate>
           <div class="step active">
             <h3>Wie gross ist der Auftrag?</h3>
             <div class="option-grid">
@@ -133,29 +133,29 @@
     <section class="section services" id="services" data-reveal>
       <div class="wrap">
         <div class="section-head">
-          <p>Unsere Leistungen</p>
-          <h2>Alles aus einer Hand</h2>
+          <p>Entsorgung in Frankfurt</p>
+          <h2>4 Leistungen mit Fokus auf Entsorgung</h2>
         </div>
         <div class="service-grid">
-          <a class="service-card" href="./pages/umzuge.html">
+          <a class="service-card" href="./pages/entsorgung.html">
             <img src="./assets/moving-truck.gif" alt="Umzuge">
-            <h3>Umzuge</h3>
-            <p>Privat und gewerblich, inkl. Tragen, Schutz und Transport.</p>
+            <h3>Haushaltsentsorgung</h3>
+            <p>Wohnung, Keller oder Dachboden: wir raumen schnell und entsorgen alles fachgerecht.</p>
           </a>
           <a class="service-card" href="./pages/entsorgung.html">
             <img src="./assets/eco-friendly.gif" alt="Entsorgung">
-            <h3>Entsorgung</h3>
-            <p>Fachgerechte, umweltfreundliche Entsorgung aller Materialien.</p>
+            <h3>Sperrmull & Mischabfall</h3>
+            <p>Sichere Abholung und umweltfreundliche Entsorgung von Sperrmull, Mobeln und Restmaterialien.</p>
           </a>
-          <a class="service-card" href="./pages/wohnung.html">
+          <a class="service-card" href="./pages/entsorgung.html">
             <img src="./assets/wallpaper.gif" alt="Wohnung">
-            <h3>Wohnungsruckfuhrung</h3>
-            <p>Tapeten, Boden, Reste: wir stellen den Ursprung wieder her.</p>
+            <h3>Entrumpelung & Nachlass</h3>
+            <p>Diskret, strukturiert und termintreu: komplette Auflosung mit sauberer Endubergabe.</p>
           </a>
-          <a class="service-card" href="./pages/sozialen.html">
+          <a class="service-card" href="./pages/entsorgung.html">
             <img src="./assets/kindness.gif" alt="Soziale Partner">
-            <h3>Soziale Partner</h3>
-            <p>Gut erhaltene Dinge geben wir verantwortungsvoll weiter.</p>
+            <h3>Gewerbeentsorgung</h3>
+            <p>Buros, Lager und Ladenflachen: planbare Entsorgung mit minimaler Unterbrechung im Betrieb.</p>
           </a>
         </div>
       </div>
@@ -270,6 +270,13 @@
     }
 
     function changeStep(stepChange) {
+      if (
+        stepChange > 0 &&
+        typeof window.validateQuoteStep === 'function' &&
+        !window.validateQuoteStep(currentStep)
+      ) {
+        return;
+      }
       currentStep += stepChange;
       if (currentStep < 0) currentStep = 0;
       if (currentStep > steps.length - 1) currentStep = steps.length - 1;
@@ -280,4 +287,3 @@
   </script>
 </body>
 </html>
-

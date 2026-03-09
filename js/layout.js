@@ -2,7 +2,7 @@
   const path = window.location.pathname.toLowerCase();
   const isSubpage = path.includes('/pages/');
   const rootPrefix = isSubpage ? '..' : '.';
-  const homeHref = isSubpage ? '../index.html' : './index.html';
+  const homeHref = isSubpage ? '../' : '/';
   const pagesPrefix = isSubpage ? '.' : './pages';
 
   const headerMount = document.getElementById('siteHeaderMount');
@@ -55,17 +55,44 @@
       <section class="section site-faq" id="siteFaqMount" data-reveal>
         <div class="wrap">
           <div class="section-head">
-            <p>FAQ</p>
-            <h2>Haufige Fragen</h2>
+            <p>FAQ Entsorgung</p>
+            <h2>Haufige Fragen zur Entsorgung</h2>
           </div>
           <div class="faq-list" id="faqList">
             <article class="faq-item">
               <button class="faq-question" type="button" aria-expanded="false">
-                Wie schnell erhalten wir eine Ruckmeldung?
+                Wie schnell ist ein Entsorgungstermin moglich?
                 <span aria-hidden="true">+</span>
               </button>
               <div class="faq-answer">
-                <p>In der Regel melden wir uns kurzfristig nach Eingang Ihrer Anfrage und besprechen den passenden Termin mit Ihnen.</p>
+                <p>Oft sind kurzfristige Termine moglich. Nach Ihrer Anfrage melden wir uns schnell zur Terminbestatigung.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Was kostet eine Entsorgung?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Der Preis hangt von Volumen, Etage, Zugang und Material ab. Sie erhalten vorab ein klares Angebot ohne versteckte Kosten.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Entsorgen Sie auch Keller, Dachboden und Nachlass?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Ja. Wir ubernehmen komplette Entrumpelungen inkl. Sortierung, Abtransport und fachgerechter Entsorgung.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Entsorgen Sie auch fur Firmen und Gewerbe?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Ja, wir entsorgen auch Buros, Lager und Gewerbeflachen und planen Termine so, dass Ihr Betrieb weiterlaufen kann.</p>
               </div>
             </article>
             <article class="faq-item">
@@ -74,34 +101,7 @@
                 <span aria-hidden="true">+</span>
               </button>
               <div class="faq-answer">
-                <p>Unser Schwerpunkt ist Frankfurt am Main, das Rhein-Main-Gebiet und der Landkreis Offenbach. Auf Anfrage fahren wir auch weitere Strecken.</p>
-              </div>
-            </article>
-            <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
-                Welche Leistungen bietet Moroz Logistik an?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                <p>Wir bieten Umzuge, Entrumpelung, Entsorgung, Wohnungsruckfuhrung sowie zusatzliche Reparatur- und Wochenendtermine.</p>
-              </div>
-            </article>
-            <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
-                Gibt es auch Termine am Wochenende?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                <p>Ja, wir bieten flexible und kurzfristige Termine auch am Wochenende an, wenn es fur Ihren Auftrag notwendig ist.</p>
-              </div>
-            </article>
-            <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
-                Wie erreichen wir Sie am schnellsten?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                <p>Am schnellsten per Telefon unter +49 157 31344930 oder uber die Anfrageformulare auf der Website.</p>
+                <p>Unser Fokus ist Frankfurt am Main und Umgebung. Fur angrenzende Gebiete bieten wir Entsorgung nach Absprache an.</p>
               </div>
             </article>
           </div>
