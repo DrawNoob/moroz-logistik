@@ -176,6 +176,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const leadPopup = document.getElementById('leadPopup');
+  const leadForm = document.getElementById('leadPopupForm');
+  const leadOpenBtns = document.querySelectorAll('.js-open-lead-form');
+  const leadCloseBtns = leadPopup ? leadPopup.querySelectorAll('[data-lead-close]') : [];
+
+  if (leadPopup && leadForm) {
+    const openLeadPopup = () => {
+      leadPopup.classList.add('is-open');
+      leadPopup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lead-open');
+    };
+
+    const closeLeadPopup = () => {
+      leadPopup.classList.remove('is-open');
+      leadPopup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lead-open');
+    };
+
+    leadOpenBtns.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        openLeadPopup();
+      });
+    });
+
+    leadCloseBtns.forEach((btn) => {
+      btn.addEventListener('click', closeLeadPopup);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && leadPopup.classList.contains('is-open')) closeLeadPopup();
+    });
+
+    leadForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(leadForm);
+      const fullName = String(formData.get('fullName') || '').trim();
+      const mobile = String(formData.get('mobile') || '').trim();
+      const comment = String(formData.get('comment') || '').trim();
+      if (!fullName || !mobile) return;
+
+      const subject = encodeURIComponent(`Neue Anfrage von ${fullName}`);
+      const body = encodeURIComponent(
+        `FullName: ${fullName}\nMobilnummer: ${mobile}\nKommentar: ${comment || '-'}\nQuelle: Website Popup-Form`
+      );
+      window.location.href = `mailto:drawnoob@gmail.com?subject=${subject}&body=${body}`;
+      closeLeadPopup();
+      leadForm.reset();
+    });
+  }
+
   const reviewSlider = document.getElementById('reviewSlider');
   if (reviewSlider) {
     const reviewTrack = document.getElementById('reviewTrack');

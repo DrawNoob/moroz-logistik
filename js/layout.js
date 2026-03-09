@@ -19,6 +19,7 @@
             <a href="${homeHref}#gallery">Galerie</a>
             <a href="${pagesPrefix}/contact-us.html">Kontakt</a>
           </nav>
+          <a class="quick-cta js-open-lead-form" href="#lead-form">Schnellanfrage</a>
           <a class="phone-cta" href="tel:+4915731344930">+49 157 31344930</a>
           <button
             class="mobile-menu-btn"
@@ -39,6 +40,7 @@
           <a href="${homeHref}#services">Leistungen</a>
           <a href="${homeHref}#gallery">Galerie</a>
           <a href="${pagesPrefix}/contact-us.html">Kontakt</a>
+          <a class="mobile-drawer-cta js-open-lead-form" href="#lead-form">Schnellanfrage</a>
           <a class="mobile-drawer-phone" href="tel:+4915731344930">+49 157 31344930</a>
         </nav>
       </header>
@@ -67,5 +69,38 @@
         </div>
       </footer>
     `;
+  }
+
+  if (!document.getElementById("leadPopup")) {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `
+      <button class="floating-cta js-open-lead-form" type="button" aria-label="Schnellanfrage offnen">Anfrage</button>
+      <div class="lead-popup" id="leadPopup" aria-hidden="true">
+        <div class="lead-popup-overlay" data-lead-close></div>
+        <div class="lead-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="leadPopupTitle">
+          <button class="lead-popup-close" type="button" aria-label="Popup schliessen" data-lead-close>&times;</button>
+          <p class="lead-popup-kicker">Kostenlose Anfrage</p>
+          <h3 id="leadPopupTitle">Ruckruf in kurzer Zeit</h3>
+          <p class="lead-popup-sub">Hinterlassen Sie Ihre Daten. Wir kontaktieren Sie kurzfristig.</p>
+          <form id="leadPopupForm" class="lead-popup-form">
+            <label>
+              <span>FullName</span>
+              <input type="text" name="fullName" required>
+            </label>
+            <label>
+              <span>Mobilnummer</span>
+              <input type="tel" name="mobile" required>
+            </label>
+            <label>
+              <span>Kommentar</span>
+              <textarea name="comment" rows="4" placeholder="Kurze Beschreibung Ihres Auftrags"></textarea>
+            </label>
+            <button type="submit">Anfrage senden</button>
+          </form>
+        </div>
+      </div>
+    `
+    );
   }
 })();
