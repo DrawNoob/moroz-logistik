@@ -1,726 +1,277 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="canonical" href="https://moroz-logistik.com/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Moroz Logistik – Umzüge, Haushaltsauflösungen und Entrümpelungen in Frankfurt und Umgebung. Schnell, sauber, fair.">
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="style/bootstrap.min.css">
-    <link rel="stylesheet" href="style/main.css">
-    <!-- Swiper -->
-    <link rel="stylesheet" href="style/swiper-bundle.min.css">
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-    <title>Moroz Logistik – Umzüge und Entrümpelungen in Frankfurt</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-502S2KWN9G"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-502S2KWN9G');
-    </script>
-
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          "name": "Moroz Logistik",
-          "image": "https://moroz-logistik.com/assets/main-logo.webp",
-          "description": "Moroz Logistik bietet Haushaltsauflösungen, Entrümpelungen und Umzüge im Raum Frankfurt an.",
-          "url": "https://moroz-logistik.com/",
-          "telephone": "+49 157 31344930",
-          "email": "MorozLogistik@gmail.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Frankfurt am Main",
-            "addressCountry": "DE"
-          },
-          "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": [
-                "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
-                "Saturday", "Sunday"
-              ],
-              "opens": "00:00",
-              "closes": "23:59"
-            }
-          ],
-          "sameAs": [
-            "https://www.facebook.com/",
-            "https://www.instagram.com/morozlogistik.de/?igsh=cWg1Z3F5czdpb2My#",
-            "https://whatsapp.com/"
-          ]
-        }
-    </script>
-         
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Moroz Logistik - Umzuge, Entrumpelung und Haushaltsauflosungen in Frankfurt und Umgebung.">
+  <link rel="canonical" href="https://moroz-logistik.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css">
+  <link rel="stylesheet" href="style/index-redesign.css">
+  <title>Moroz Logistik - Umzuge und Entrumpelungen in Frankfurt</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-502S2KWN9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);} 
+    gtag('js', new Date());
+    gtag('config', 'G-502S2KWN9G');
+  </script>
 </head>
-    <body>
-    
-    <style>
-        .success-modal {
-            display: none;
-            position: fixed;
-            z-index: 100;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            gap: 30px;
-        }
+<body>
+  <header class="site-header" data-reveal>
+    <div class="wrap nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="./assets/main-logo.webp" alt="Moroz Logistik">
+      </a>
+      <nav class="desktop-nav">
+        <a href="#about">Uber uns</a>
+        <a href="#services">Leistungen</a>
+        <a href="#gallery">Galerie</a>
+        <a href="./pages/contact-us.html">Kontakt</a>
+      </nav>
+      <a class="phone-cta" href="tel:+4915731344930">+49 157 31344930</a>
+</div>
+</header>
 
-        .modal-content {
-            z-index: 1000;
-            width: 500px;
-            height: max-content;
-            padding: 30px;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        @media (max-width: 960px) {
-            .modal-content {
-                width: 90%;
-                height: max-content;
-            }
-        }
-        .modal-button {
-            margin-top: 15px;
-            padding: 20px;
-            border-radius: 10px;
-            border: none;
-            background: rgb(43, 171, 24);
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+  <main>
+    <section class="hero" data-reveal>
+      <div class="hero-bg"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Frankfurt am Main</p>
+          <h1>Umzug und Entrumpelung. Schnell, sauber, klar.</h1>
+          <p class="hero-sub">Kein Chaos, keine versteckten Kosten. Sie erhalten ein klares Angebot und ein Team, das wirklich liefert.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">Kostenlose Anfrage</a>
+            <a class="btn btn-ghost" href="#services">Leistungen ansehen</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <p>24/7 erreichbar</p>
+          <h3>Festpreis nach Besichtigung</h3>
+          <ul>
+            <li>Umzuge privat und gewerblich</li>
+            <li>Entrumpelung und Entsorgung</li>
+            <li>Wohnungsruckfuhrung</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
 
-        .modal-button:hover {
-            background: #4dd856;
-        }
-    </style>
+    <section class="section about" id="about" data-reveal>
+      <div class="wrap split">
+        <div>
+          <h2>Wir sind ein Team fur schwierige Auftrage.</h2>
+          <p>Ob Umzug, Nachlass oder komplette Haushaltsauflosung: wir planen sauber, arbeiten schnell und hinterlassen alles besenrein.</p>
+          <p>Unser Fokus ist simpel: klare Kommunikation, faire Preise und saubere Ausfuhrung.</p>
+        </div>
+        <img src="./assets/truck.webp" alt="Moroz Logistik Truck">
+      </div>
+    </section>
 
-    <!---------------------------------------------- HEADER ---------------------------------------------->
-    <header>
-        <div class="main-header-container d-flex flex-column align-items-center">
-            <div class="top-header-line d-flex align-items-center justify-content-between mob-none">
-                <div class="header-quote">
-                    <i>"Erfolg hat drei Buchstaben: TUN." - Oleksandr Moroz</i>
-                    <!-- REAL AUTHOR: Johann Wolfgang von Goethe -->
-                </div>
-                <div class="social-media-icons">
-                    <a href="#"><img src="./assets/facebook.webp" alt="" class="social-media-icon"></a>
-                    <a href="https://www.instagram.com/morozlogistik.de/?igsh=cWg1Z3F5czdpb2My#">
-                        <img src="./assets/instagram.webp" alt="" class="social-media-icon">
-                    </a>
-                    <a href="#"><img src="./assets/twitter.webp" alt="" class="social-media-icon"></a>
-                </div>
-            </div>
-            <div class="bottom-header-line d-flex align-items-center justify-content-between mob-none">
-                <ul class="navigation-header mb-0">
-                    <li class="link_animation"><a class="text-white active" href="index.html">Startseite</a></li>
-                    <li class="link_animation"><a class="text-white" href="#info-place">Über uns</a></li>
-                    <li class="link_animation"><a class="text-white" href="#info-block">Dienstleistungen</a></li>
-                    <li class="link_animation"><a class="text-white" href="./pages/contact-us.html">Kontaktieren Sie uns</a></li>
-                </ul>
-                <a href="tel:+49 157 31344930" class="phone-number-header">
-                    <img class="call-icon" src="./assets/call.gif" alt="">
-                    +49 157 31344930
-                </a>
-            </div>
-            <!-- Burger -->
-            <div class="menu-btn desc-none">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu">
-                <nav>
-                    <ul class="d-flex flex-column gap-5 text-center p-0">
-                        <li><a href="index.html">Startseite</a></li>
-                        <li><a href="#info-place">Über uns</a></li>
-                        <li><a href="#info-block">Dienstleistungen</a></li>
-                        <li><a href="./pages/contact-us.html">Kontaktieren Sie uns</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </header>
 
-    <!----------------------------------------------  MAIN  ---------------------------------------------->
-    <main>
-        <!-- Main Beggining of Page-->
-        <div class="main-bg-with-form d-flex flex-column">
-            <div class="d-flex mob-col main-bg-block justify-content-between">
-                <img class="main-bg-logo" src="./assets/main-logo.webp" alt="Logo">
-                <h1 class="main-bg-title">
-                    Eines der am <br> meisten empfohlenen <br> Transportunternehmen <br> in <span>Frankfurt</span> <br>
-                    <a href="#info-place"><img class="gif-down" src="./assets/down.gif" alt=""></a><span class="span-2 mob-none">klicken Sie hier</span>
-                </h1>
-            </div>
-            
-            <!-- ФОРМА ДЛЯ КЛІЄНТА -->
-            <form id="multiStepForm" class="form-send d-flex flex-column mx-auto" enctype="multipart/form-data">
-                <!-- Наскільки Заповнене Житло -->
-                <div class="step active">
-                    <div class="question-title-block">
-                        <p class="bold question-title mx-auto">Wie voll ist Ihr Zuhause?</p>
-                    </div>
-                    <div class="labels-box">
-                        <div class="labels-container mx-auto mob-col mob-w-100">
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/Minimalism.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question1" value="Wenig" required>
-                                    Wenig
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/Medium.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question1" value="Mittel" required>
-                                    Mittel
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/Hard.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question1" value="Viel" required>
-                                    Viel
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/Messi.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question1" value="Messi" required>
-                                    Messi
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <!-- Вибір фото -->
-                <div class="step">
-                    <div class="question-title-block">
-                        <p class="bold question-title mx-auto">Wählen Sie ein Foto</p>
-                    </div>
-                    <div class="labels-box">
-                        <div class="labels-container mx-auto mob-col mob-w-100">
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/example-1.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question2" value="Haushaltsauflösung" required>
-                                    Haushaltsauflösung
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/example-3.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question2" value="Entrümpelung" required>
-                                    Entrümpelung
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/example-2.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question2" value="Räumung" required>
-                                    Räumung
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <!-- Який тип власності -->
-                <div class="step">
-                    <div class="question-title-block">
-                        <p class="bold question-title mx-auto">Welche Art von Immobilie?</p>
-                    </div>
-                    <div class="labels-box">
-                        <div class="labels-container mx-auto mob-col mob-w-100">
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/flat.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question3" value="Wohnung" required>
-                                    Wohnung
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/house.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question3" value="Haus" required>
-                                    Haus
-                                </div>
-                            </label>
-                            <!-- Item -->
-                            <label class="form-labels-style d-flex flex-column justify-content-between mob-w-100">
-                                <img class="size-house-img" src="./assets/other.webp" alt="">
-                                <div class="d-flex justify-content-center gap-3 align-items-center">
-                                    <input type="radio" name="question3" value="Sonstiges" required>
-                                    Sonstiges
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <!-- Який поверх -->
-                <div class="step">
-                    <div class="question-title-block">
-                        <p class="bold question-title mx-auto">Welches Stockwerk muss gereinigt werden?</p>
-                    </div>
-                    <div class="labels-box">
-                        <div class="labels-container d-flex w-100 flex-column align-items-center mob-col mx-auto">
-                            <div class="d-flex w-50 mx-auto gap-3 mob-w-100 mob-col">
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-1" value="Keller"> Keller</label>
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-2" value="1"> 1</label>
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-3" value="3"> 3</label>
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-4" value="DG"> DG</label>
-                            </div>
-                            <div class="d-flex w-50 mx-auto gap-3 mob-w-100 mob-col">
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-5" value="EG"> EG</label>
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-6" value="2"> 2</label>
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-7" value="4"> 4</label>
-                                <label class="form-labels-style d-flex w-100 justify-content-between"><input type="checkbox" name="question4-8" value="Sonstiges"> Sonstiges</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Є ліфт чи сходи перед дверима? -->
-                <div class="step">
-                    <div class="question-title-block">
-                        <p class="bold question-title mx-auto">Gibt es einen Aufzug und Treppen vor der Tür?</p>
-                    </div>
-                    <div class="labels-box">
-                        <div class="labels-container d-flex flex-wrap w-75 mx-auto mob-w-100">
-                            <div class="d-flex gap-2 w-100 mob-col">
-                                <label class="form-labels-style w-50 mob-w-100 d-flex gap-3 align-items-center"><input type="radio" name="question5" value="Kein Aufzug und keine Treppen" required> Kein Aufzug und keine Treppen</label>
-                                <label class="form-labels-style w-50 mob-w-100 d-flex gap-3 align-items-center"><input type="radio" name="question5" value="Kein Aufzug, aber Treppen"> Kein Aufzug, aber Treppen</label>
-                            </div>
-                            <div class="d-flex gap-2 w-100 mob-col">
-                                <label class="form-labels-style w-50 mob-w-100 d-flex gap-3 align-items-center"><input type="radio" name="question5" value="Keine Treppen, aber Aufzug"> Keine Treppen, aber Aufzug</label>
-                                <label class="form-labels-style w-50 mob-w-100 d-flex gap-3 align-items-center"><input type="radio" name="question5" value="Es gibt sowohl einen Aufzug als auch Treppen"> Es gibt sowohl einen Aufzug als auch Treppen</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Інформація про клієнта -->
-                <div class="step">
-                    <div class="question-title-block">
-                        <p class="bold question-title mx-auto">Persönliche Daten des Kunden</p>
-                    </div>
-                    <div class="labels-box">
-                        <div class="labels-container flex-column align-items-center">
-                            <div class="d-flex w-100 gap-3 justify-content-center mob-col">
-                                <input class="input-field-form w-25 mob-w-100" type="text" name="FullName" placeholder="Fullname" required>
-                                <input class="input-field-form w-25 mob-w-100" type="text" name="YourEmail" placeholder="E-mail">
-                            </div>
-                            <div class="d-flex w-100 gap-3 justify-content-center mob-col">
-                                <input class="input-field-form w-25 mob-w-100" type="text" name="PhoneNumber" placeholder="Handynummer">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Кнопки -->
-                <div class="step-buttons">
-                    <button class="p-3 bold" type="button" id="prevBtn" onclick="changeStep(-1)">Previous</button>
-                    <button class="p-3 bold" type="button" id="nextBtn" onclick="changeStep(1)">Next</button>
-                    <button class="p-3 bold" type="submit" id="submitBtn" style="display: none;">Submit</button>
-                </div>
-            </form>
+    <section class="section quote" id="quote" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p>Kostenlose Kalkulation</p>
+          <h2>In 2 Minuten Anfrage senden</h2>
         </div>
-        <!-- Part with small info -->
-        <div class="info-place pb-5" id="info-place">
-            <h2 class="info-title-1">Wir sind Ihr Partner im Frankfurt.</h2>
-            <h3 class="info-title-2">Haushaltsauflösungen, Geschäftsauflösungen, Seniorenumzüge, Einkauf von Nachlässen, Entrümpelungen, Auflösung von Messi- Haushalten…</h3>
-            <!-- Chapter -->
-            <div class="d-flex gap-5 align-items-center mob-col">
-                <img class="truck-1" src="./assets/package.gif" alt="">
-                <p class="homepage-text">Wenn Sie mehr als nur eine einfache Entrümpelung wünschen und sicherstellen möchten, dass Ihre Gegenstände sorgfältig behandelt und 
-                möglicherweise an soziale Einrichtungen weitergegeben werden, und der Müll umweltgerecht entsorgt wird, sind Sie bei uns genau richtig.</p> 
-            </div>
-            <br><br>
-            <!-- Chapter -->
-            <p class="homepage-text">Ob durch einen Umzug, einen Todesfall in der Familie oder die Geschäftsaufgabe, wir unterstützen Sie bei der Auflösung Ihres Haushalts 
-                oder Unternehmens. Zunächst führen wir eine kostenfreie Besichtigung durch, um Ihnen einen genauen Preis zu nennen (unser Angebot basiert auf der Menge der 
-                Gegenstände bzw. dem geschätzten Gewicht). Anschließend prüfen wir Möbel und andere gut erhaltene Gegenstände, die wir verkaufen können, und ziehen deren 
-                Wert vom Gesamtpreis ab. Schließlich erhalten Sie von uns ein schriftliches Angebot zum Festpreis ohne versteckte Kosten.
-            </p> <br><br>
-            <!-- Chapter -->
-            <div class="d-flex gap-5 align-items-center mob-col">
-                <p class="homepage-text">Verlassen Sie sich auf unseren schnellen und professionellen Service bei Haushaltsauflösungen im gesamten Rhein-Main-Gebiet und Umgebung, 
-                    einschließlich Rodgau, Rödermark, Darmstadt, Hanau, Alzenau, Dieburg, Frankfurt, Offenbach, Seligenstadt, Hainburg, Taunus und Odenwaldkreis.
-                </p>
-                <img class="truck-1" src="./assets/door-delivery.gif" alt="">
-            </div> <br><br>
-            <!-- Chapter -->
-            <p class="homepage-text">Wir üben unseren Beruf mit Leidenschaft und Fairness aus. Wir schenken den Dingen die notwendige Aufmerksamkeit und versuchen, so vielen 
-            Gegenständen wie möglich ein zweites Leben zu ermöglichen.</p>
 
-        </div>
-        <!-- Swiper Slider -->
-        <div class="swiper-full-container">
-            <h3 class="swiper-title pb-4">
-                Unser Job vorher und nachher:
-            </h3>
+        <form id="multiStepForm" class="quote-form" enctype="multipart/form-data">
+          <div class="step active">
+            <h3>Wie gross ist der Auftrag?</h3>
+            <div class="option-grid">
+              <label><input type="radio" name="question1" value="Klein" required><span>Klein</span></label>
+              <label><input type="radio" name="question1" value="Mittel" required><span>Mittel</span></label>
+              <label><input type="radio" name="question1" value="Gross" required><span>Gross</span></label>
+              <label><input type="radio" name="question1" value="Sehr gross" required><span>Sehr gross</span></label>
+            </div>
+          </div>
 
-            <div class="gallery-container">
-                <div class="gallery">
-                  <img loading="lazy" src="./assets/1.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/2.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/3.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/4.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/5.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/6.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/7.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/8.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/9.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/10.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/11.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/12.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/13.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/14.webp" alt="Work Example">
-                  <img loading="lazy" src="./assets/15.webp" alt="Work Example">
+          <div class="step">
+            <h3>Welche Leistung?</h3>
+            <div class="option-grid">
+              <label><input type="radio" name="question2" value="Haushaltsauflosung" required><span>Haushaltsauflosung</span></label>
+              <label><input type="radio" name="question2" value="Entrumpelung" required><span>Entrumpelung</span></label>
+              <label><input type="radio" name="question2" value="Umzug" required><span>Umzug</span></label>
+              <label><input type="radio" name="question2" value="Sonstiges" required><span>Sonstiges</span></label>
+            </div>
+          </div>
 
-                </div>
+          <div class="step">
+            <h3>Immobilie und Zugang</h3>
+            <div class="option-grid two-cols">
+              <label><input type="radio" name="question3" value="Wohnung" required><span>Wohnung</span></label>
+              <label><input type="radio" name="question3" value="Haus" required><span>Haus</span></label>
+              <label><input type="radio" name="question5" value="Mit Aufzug" required><span>Mit Aufzug</span></label>
+              <label><input type="radio" name="question5" value="Ohne Aufzug" required><span>Ohne Aufzug</span></label>
             </div>
-            <!-- Lightbox -->
-            <div id="lightbox" class="lightbox">
-                <img id="lightbox-img" src="" alt="preview">
+            <div class="stack-row">
+              <label class="input-line"><span>Stockwerk</span><input type="text" name="question4-1" placeholder="z.B. 3. OG"></label>
+              <label class="input-line upload-line"><span>Foto (optional)</span><input type="file" name="uploadPhotos" accept="image/*"></label>
             </div>
-              
-              
-        </div>
-        <h2 class="work-category-main-title">Unsere Dienstleistungen</h2>
-        <!-- Category of works - 1 -->
-        <div id="info-block" class="container d-flex mob-col gap-5 justify-content-center main-work-category py-5">
-                    <!-- Item Work Category -->
-                    <div class="item-of-work p-3 mob-w-100 d-flex flex-column gap-3 align-items-center" onclick="location.href='pages/umzuge.html';">
-                        <img class="image-work-category" src="./assets/moving-truck.gif" alt="Ico">
-                        <h5 class="title-work-category">Umzüge</h5>
-                        <p class="text-center text-work-category">
-                            Moroz logistik organisiert Ihren Umzug effizient 
-                            und zuverlässig, inklusive Transport und Möbelmontage.
-                        </p>
-                    </div>
-                    <!-- Item Work Category -->
-                    <div class="item-of-work p-3 mob-w-100 d-flex flex-column gap-3 align-items-center" onclick="location.href='pages/reparatur.html';">
-                        <img class="image-work-category" src="./assets/mechanic.gif" alt="Ico">
-                        <h5 class="title-work-category">Reparatur</h5>
-                        <p class="text-center text-work-category">
-                            Moroz logistik bietet fachgerechte Reparaturen für Wohnung und , 
-                            um deren Lebensdauer zu verlängern und Funktionalität wiederherzustellen.
-                        </p>
-                    </div>
-        </div>
-        <!-- Category of works - 2 -->
-        <div class="container d-flex mob-col gap-5 justify-content-center main-work-category pt-5">
-            <!-- Item Work Category -->
-            <div class="item-of-work p-3 d-flex mob-w-100 flex-column gap-3 align-items-center" onclick="location.href='pages/entsorgung.html';">
-                <img class="image-work-category" src="./assets/eco-friendly.gif" alt="Ico">
-                <h5 class="title-work-category">ENTSORGUNG</h5>
-                <p class="text-center text-work-category">
-                    Bei Abfallprodukten und Müll sorgen wir für eine 
-                    umweltgerechte Entsorgung, die bereits in den Angeboten enthalten ist.
-                </p>
-            </div>
-            <!-- Item Work Category -->
-            <div class="item-of-work p-3 mob-w-100 d-flex flex-column gap-3 align-items-center" onclick="location.href='pages/wohnung.html';">
-                <img class="image-work-category" src="./assets/wallpaper.gif" alt="Ico">
-                <h5 class="title-work-category">RÜCKFÜHRUNG DER WOHNUNG</h5>
-                <p class="text-center text-work-category">
-                    Raumschaffen bringt Ihre Wohnung in den ursprünglichen Zustand zurück, 
-                    einschließlich der Entfernung von Tapeten und Böden aller Art.
-                </p>
-            </div>
-            <!-- Item Work Category -->
-            <div class="item-of-work p-3 mob-w-100 d-flex flex-column gap-3 align-items-center" onclick="location.href='pages/wochenende.html';">
-                <img class="image-work-category" src="./assets/meeting.gif" alt="Ico">
-                <h5 class="title-work-category">WOCHENENDE</h5>
-                <p class="text-center text-work-category">
-                    Wir bieten unseren Kunden kurzfristige Termine an, 
-                    selbstverständlich auch am Wochenende.
-                </p>
-            </div>
-        </div>
-        <!-- Category of works - 3 -->
-        <div class="container d-flex mob-col gap-5 justify-content-center main-work-category pt-5">
-            <!-- Item Work Category -->
-            <div class="item-of-work p-3 d-flex mob-w-100 flex-column gap-3 align-items-center" onclick="location.href='pages/frankfurt.html';">
-                <img class="image-work-category" src="./assets/way.gif" alt="Ico">
-                <h5 class="title-work-category">FRANKFURT UND WEITER</h5>
-                <p class="text-center text-work-category">
-                    Hauptsächlich sind wir im Rhein-Main Gebiet und Landkreis 
-                    Offenbach tätig. Aber für unsere guten Kunden haben wir 
-                    selbstverständlich auch schon weitere Strecken zurückgelegt. 
-                    Sprechen Sie uns an.
-                </p>
-            </div>
-            <!-- Item Work Category -->
-            <div class="item-of-work p-3 mob-w-100 d-flex flex-column gap-3 align-items-center" onclick="location.href='pages/sozialen.html';">
-                <img class="image-work-category" src="./assets/kindness.gif" alt="Ico">
-                <h5 class="title-work-category">SOZIALE PARTNER</h5>
-                <p class="text-center text-work-category">
-                    Gebrauchte Möbel, Bücher, Schallplatten und vieles mehr 
-                    geben wir teilweise an unsere sozialen Partner weiter, um 
-                    damit bedürftigen Menschen eine Freude zu bereiten.
-                </p>
-            </div>
-        </div>
-        <!-- Accordion Part -->
-        <div class="accordion-full-block">
-            <div class="accordion_image_part">
-                <div class="accordion_part">
-                    <h3>Strategie und <b>Kreativität<span>.</span></b></h3>
-                    <p class="desc-none">Im Geschäftsleben ist die Synergie zwischen Strategie und Kreativität nichts weniger als eine Supermacht. Wenn diese beiden Elemente effektiv kombiniert werden, können sie Unternehmen zu neuen Höhen führen und sie von der Konkurrenz abheben.</p>
-                    <div class="accordion">
-                        <!-- Accordion Item -->
-                        <div class="accordion_item">
-                            <div class="accordion_head_inner">
-                                <h2 class="accordion_header">Wie wird meine Wohnung danach aussehen?</h2>
-                                <img class="accordion_item_img" src="assets/down-arrow2.webp" alt="">
-                            </div>
-                            <div class="accordion-content">
-                                <p>Wir arbeiten sehr sauber und ordentlich. Wir bieten Ihnen die Entfernung von Tapeten und 
-                                    Bodenbelägen jeglicher Art an. Gerne übergeben wir Ihre Wohnung besenrein direkt an den 
-                                    Vermieter oder Eigentümer. Dafür müssen Sie nicht vor Ort sein.</p>
-                            </div>
-                        </div>
-                        <!-- Accordion Item -->
-                        <div class="accordion_item">
-                            <div class="accordion_head_inner">
-                                <h2 class="accordion_header">Umzugsservice: Zeitrahmen und Leistungsumfang</h2>
-                                <img class="accordion_item_img" src="assets/down-arrow2.webp" alt="">
-                            </div>
-                            <div class="accordion-content">
-                                <p>
-                                    Für den Umzugsservice gilt dasselbe Zeitfenster. In der Regel dauert eine gründliche, 
-                                    normale Wohnungsauflösung durch uns einen Tag bis maximal drei Tage. 
-                                    Eine Standard 3-Zimmer-Wohnung sollte beispielsweise innerhalb eines Tages komplett geräumt sein.</p>
-                            </div>
-                        </div>
-                        <!-- Accordion Item -->
-                        <div class="accordion_item">
-                            <div class="accordion_head_inner">
-                                <h2 class="accordion_header">Efficient Relocation Solutions</h2>
-                                <img class="accordion_item_img" src="assets/down-arrow2.webp" alt="">
-                            </div>
-                            <div class="accordion-content">
-                                <p>Our comprehensive moving service ensures a seamless transition to your new location. 
-                                    From packing to unpacking, we handle every aspect of your relocation efficiently, 
-                                    allowing you to focus on settling in comfortably.</p>
-                            </div>
-                        </div>
-                        <!-- Accordion Item -->
-                        <div class="accordion_item">
-                            <div class="accordion_head_inner">
-                                <h2 class="accordion_header">Tailored Moving Solutions for Every Need</h2>
-                                <img class="accordion_item_img" src="assets/down-arrow2.webp" alt="">
-                            </div>
-                            <div class="accordion-content">
-                                <p>With our tailored moving solutions, we cater to your specific requirements, ensuring a stress-free moving experience. 
-                                    Whether it's across town or across the country, trust us to manage your move with precision and care.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="after_accordion_part">
-                    <p class="mob-none">Im Geschäftsleben ist die Synergie zwischen Strategie und Kreativität nichts weniger als eine Supermacht. Wenn diese beiden Elemente effektiv kombiniert werden, können Sie Unternehmen zu neuen Höhen führen und Sie von der Konkurrenz abheben.</p>
-                    <img class="mob-none" src="./assets/truck.webp" alt="Girl in Headephone">
-                    <img class="desc-none" src="./assets/truck.webp" alt="Girl in Headephone">
-                </div>
-            </div>
-        </div>
-        <!-- Swiper Review -->
-        <div class="swiper-full-container-2 d-flex flex-column align-items-center">
-            <h3 class="swiper-title-2 pb-4">
-                Feedback unserer Kunden
-            </h3>
-            <!-- Slider main container -->
-            <div class="swiper-2">
-                <!-- Additional required wrapper -->
-                <div class="swiper-wrapper">
-                    <!-- Slide Review-->
-                    <div class="swiper-slide d-flex flex-column align-items-center">
-                        <img class="reviewer-photo" src="./assets/reviewer1.webp" alt="Avatar">
-                        <h6 class="name-reviewer">Emilia Schneider</h6>
-                        <p class="text-center review-text">
-                            „Unser Umzug mit Moroz Logistik verlief reibungslos und effizient. Das Team war professionell, freundlich 
-                            und ging sorgfältig mit all unseren Sachen um. Sie kamen pünktlich an, verpackten alles sicher und 
-                            der gesamte Prozess verlief stressfrei. Besonders beeindruckt waren wir von ihrem Kunden.“ Der 
-                            Service war durchweg reaktionsschnell und hilfsbereit. Ich kann Moroz Logistik jedem wärmstens empfehlen, 
-                            der einen zuverlässigen Umzugsservice sucht.“
-                        </p>
-                        <img class="stars" src="./assets/5stars.webp" alt="Stars">
-                    </div>
-                    <!-- Slide Review-->
-                    <div class="swiper-slide d-flex flex-column align-items-center">
-                        <img class="reviewer-photo" src="./assets/reviewer2.webp" alt="Avatar">
-                        <h6 class="name-reviewer">Hedwig Müller</h6>
-                        <p class="text-center review-text">
-                            „Moroz Logistik hat unseren Umzug zu einem Kinderspiel gemacht. Die Umzugsunternehmen waren pünktlich, 
-                            höflich und arbeiteten unglaublich schnell. Sie stellten alle notwendigen Verpackungsmaterialien zur 
-                            Verfügung und sorgten dafür, dass alles sicher transportiert wurde. Ihre Preise waren transparent, 
-                            es gab keine versteckten Gebühren und sie gingen auf alle unsere Wünsche ein.“ Wir hätten uns keine 
-                            bessere Erfahrung wünschen können und würden ihre Dienste auf jeden Fall wieder in Anspruch nehmen.
-                        </p>
-                        <img class="stars" src="./assets/5stars.webp" alt="Stars">
-                    </div>
-                    <!-- Slide Review-->
-                    <div class="swiper-slide d-flex flex-column align-items-center">
-                        <img class="reviewer-photo" src="./assets/reviewer3.webp" alt="Avatar">
-                        <h6 class="name-reviewer">Felix Becker</h6>
-                        <p class="text-center review-text">
-                            „Wir hatten eine ausgezeichnete Erfahrung mit Moroz Logistik. Das Team war sehr gut organisiert und ihr 
-                            Fachwissen war von Anfang an offensichtlich. Sie haben unsere Möbel sorgfältig zerlegt, alles sorgfältig 
-                            verpackt und es ohne Probleme in unserem neuen Zuhause wieder aufgebaut. Ihre Kommunikation war klar, 
-                            und sie hielten uns bei jedem Schritt auf dem Laufenden. Der Umzug wurde pünktlich abgeschlossen und 
-                            alle unsere Artikel kamen in einwandfreiem Zustand an. Wir können Moroz Logistik wärmstens empfehlen.
-                        </p>
-                        <img class="stars" src="./assets/5stars.webp" alt="Stars">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
+          </div>
 
-    <!-- Success Modal -->
-    <div id="successModal" class="success-modal">
-        <div class="modal-content">
-            <p style="font-size: 24px;line-height: 130%;">
-                <b style="font-size: 44px;">Danke!</b> <br><br>
-                Ihr Formular wurde erfolgreich übermittelt. Wir werden uns in Kürze mit Ihnen in Verbindung setzen. Sie können auch die Nummer: <br><br>
-                <a href="tel:+49 157 31344930">
-                    +49 157 31344930
-                </a>
-            </p>
-            <button class="modal-button" id="closeModal">OK</button>
+          <div class="step">
+            <h3>Kontaktdaten</h3>
+            <div class="stack-row final-fields">
+              <label class="input-line"><span>Name</span><input type="text" name="FullName" required></label>
+              <label class="input-line"><span>E-Mail</span><input type="email" name="YourEmail"></label>
+              <label class="input-line"><span>Telefon</span><input type="text" name="PhoneNumber" required></label>
+            </div>
+          </div>
+
+          <div class="step-controls">
+            <button type="button" id="prevBtn" onclick="changeStep(-1)">Zuruck</button>
+            <button type="button" id="nextBtn" onclick="changeStep(1)">Weiter</button>
+            <button type="submit" id="submitBtn" style="display:none;">Anfrage senden</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section services" id="services" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p>Unsere Leistungen</p>
+          <h2>Alles aus einer Hand</h2>
         </div>
+        <div class="service-grid">
+          <a class="service-card" href="./pages/umzuge.html">
+            <img src="./assets/moving-truck.gif" alt="Umzuge">
+            <h3>Umzuge</h3>
+            <p>Privat und gewerblich, inkl. Tragen, Schutz und Transport.</p>
+          </a>
+          <a class="service-card" href="./pages/entsorgung.html">
+            <img src="./assets/eco-friendly.gif" alt="Entsorgung">
+            <h3>Entsorgung</h3>
+            <p>Fachgerechte, umweltfreundliche Entsorgung aller Materialien.</p>
+          </a>
+          <a class="service-card" href="./pages/wohnung.html">
+            <img src="./assets/wallpaper.gif" alt="Wohnung">
+            <h3>Wohnungsruckfuhrung</h3>
+            <p>Tapeten, Boden, Reste: wir stellen den Ursprung wieder her.</p>
+          </a>
+          <a class="service-card" href="./pages/sozialen.html">
+            <img src="./assets/kindness.gif" alt="Soziale Partner">
+            <h3>Soziale Partner</h3>
+            <p>Gut erhaltene Dinge geben wir verantwortungsvoll weiter.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p>Vorher / Nachher</p>
+          <h2>Einblicke in reale Projekte</h2>
+        </div>
+        <div class="gallery">
+          <img src="./assets/1.webp" alt="Projekt 1">
+          <img src="./assets/2.webp" alt="Projekt 2">
+          <img src="./assets/3.webp" alt="Projekt 3">
+          <img src="./assets/4.webp" alt="Projekt 4">
+          <img src="./assets/5.webp" alt="Projekt 5">
+          <img src="./assets/6.webp" alt="Projekt 6">
+          <img src="./assets/7.webp" alt="Projekt 7">
+          <img src="./assets/8.webp" alt="Projekt 8">
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p>Kundenfeedback</p>
+          <h2>Was Kunden sagen</h2>
+        </div>
+        <div class="review-grid">
+          <article>
+            <h4>Emilia Schneider</h4>
+            <p>Sehr professionell, punktlich und sauber. Der gesamte Umzug war stressfrei.</p>
+          </article>
+          <article>
+            <h4>Hedwig Muller</h4>
+            <p>Faire Preise, schnelle Arbeit und klare Kommunikation. Wir waren sehr zufrieden.</p>
+          </article>
+          <article>
+            <h4>Felix Becker</h4>
+            <p>Top Team. Alles kam unbeschadigt an und wurde schnell aufgebaut.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="galleryLightbox" class="gallery-lightbox" aria-hidden="true">
+    <button class="lightbox-btn lightbox-close" type="button" aria-label="Close gallery">&times;</button>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous image">&#10094;</button>
+    <img id="lightboxImage" src="" alt="Gallery image">
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next image">&#10095;</button>
+    <div id="lightboxStrip" class="lightbox-strip"></div>
+  </div>
+
+  <div id="successModal" class="success-modal">
+    <div class="modal-content">
+      <h3>Danke fur Ihre Anfrage</h3>
+      <p>Wir melden uns kurzfristig bei Ihnen zuruck.</p>
+      <a href="tel:+4915731344930">+49 157 31344930</a>
+      <button class="modal-button" id="closeModal">OK</button>
     </div>
-    
+  </div>
 
-    <!---------------------------------------------- FOOTER ---------------------------------------------->
-    <footer>
-        <div class="main-footer-container w-100 d-flex mob-col justify-content-between">
-            <div class="logo-footer d-flex w-25 mob-w-100">
-                <img class="footer-logo" src="./assets/main-logo.webp" alt="">
-            </div>
-            <ul class="navigation-footer w-25 mb-0 d-flex flex-column gap-4 mob-w-100">
-                <li><a class="" href="index.html">Startseite</a></li>
-                <li><a class="" href="#info-place">Über uns</a></li>
-                <li><a class="" href="#info-block">Dienstleistungen</a></li>
-                <li><a class="" href="./pages/contact-us.html">Kontaktieren Sie uns</a></li>
-            </ul>
-            <div class="d-flex flex-column w-25 gap-1 align-items-end mob-w-100 foot-cont">
-                <div class="d-flex gap-3">
-                    <a href="#"><img src="./assets/facebook.webp" alt="" class="social-media-icon"></a>
-                    <a href="https://www.instagram.com/morozlogistik.de/?igsh=cWg1Z3F5czdpb2My#"><img src="./assets/instagram.webp" alt="" class="social-media-icon"></a>
-                    <a href="#"><img src="./assets/twitter.webp" alt="" class="social-media-icon"></a>
-                </div>
-                <p class="footer-contact mt-3"><a class="link_animation" href="tel:+49 157 31344930">+49 157 31344930</a></p>
-                <p class="footer-contact"><a class="link_animation" href="mailto::MorozLogistik@gmail.com">MorozLogistik@gmail.com</a></p>
-                <p class="footer-contact"><a class="link_animation" href="/pages/impressum.html">Impressum</a></p>
-                <p class="footer-contact"><a class="link_animation" href="/pages/datenschutz.html">Datenschutzerklärung</a></p>
-            </div>
-        </div>
-    </footer>
-    <!-- JS Script's here -->
-    <script src="js/swiper-bundle.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/script.js"></script>
-    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-    <!-- SWIPER INIT -->
-    <script>
-        const swiper = new Swiper('.swiper', {
-            grabCursor: true,
-            effect: "creative",
-            autoplay: true,
-            speed: 1500,
-            loop: true,
-            creativeEffect: {
-                prev: {
-                shadow: true,
-                translate: ["-10%", 0, -1],
-                },
-                next: {
-                translate: ["100%", 0, 0],
-                },
-            },
-        });
-    </script>
-    <script>
-        const swiper2 = new Swiper('.swiper-2', {
-            pauseOnMouseEnter: true,
-            autoplay: true,
-            speed: 3000,
-            loop: true,
-            slidesPerView: 1,
-            centeredSlides: true,
-        });
-    </script>
-    <!-- Gallery -->
-    <script>
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
+  <footer class="site-footer" data-reveal>
+    <div class="wrap footer-grid">
+      <img src="./assets/main-logo.webp" alt="Moroz Logistik">
+      <nav>
+        <a href="#about">Uber uns</a>
+        <a href="#services">Leistungen</a>
+        <a href="./pages/contact-us.html">Kontakt</a>
+      </nav>
+      <div>
+        <a href="tel:+4915731344930">+49 157 31344930</a>
+        <a href="mailto:MorozLogistik@gmail.com">MorozLogistik@gmail.com</a>
+        <a href="./pages/impressum.html">Impressum</a>
+        <a href="./pages/datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
 
-        document.querySelectorAll('.gallery img').forEach(img => {
-        img.addEventListener('click', () => {
-            lightboxImg.src = img.src;
-            lightbox.classList.add('active');
-        });
-        });
+  <script src="js/script.js"></script>
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init('diEz9U4pmHMQHB9dx');
+    })();
 
-        lightbox.addEventListener('click', () => {
-        lightbox.classList.remove('active');
-        });
-    </script>
-    <!-- FORM JS -->
-    <script>
-        (function() {
-            emailjs.init('diEz9U4pmHMQHB9dx');
-        })();
+    let currentStep = 0;
+    const steps = document.querySelectorAll('.step');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
 
-        // FORM STEPS
-        let currentStep = 0;
-        const steps = document.querySelectorAll('.step');
-        const nextBtn = document.getElementById('nextBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const submitBtn = document.getElementById('submitBtn');
+    function showStep(step) {
+      steps.forEach((stepDiv, index) => {
+        stepDiv.classList.toggle('active', index === step);
+      });
+      prevBtn.style.display = step === 0 ? 'none' : 'inline-flex';
+      nextBtn.style.display = step === steps.length - 1 ? 'none' : 'inline-flex';
+      submitBtn.style.display = step === steps.length - 1 ? 'inline-flex' : 'none';
+    }
 
-        function showStep(step) {
-            steps.forEach((stepDiv, index) => {
-                stepDiv.classList.toggle('active', index === step);
-            });
-            prevBtn.style.display = step === 0 ? 'none' : 'inline';
-            nextBtn.style.display = step === steps.length - 1 ? 'none' : 'inline';
-            submitBtn.style.display = step === steps.length - 1 ? 'inline' : 'none';
-        }
+    function changeStep(stepChange) {
+      currentStep += stepChange;
+      if (currentStep < 0) currentStep = 0;
+      if (currentStep > steps.length - 1) currentStep = steps.length - 1;
+      showStep(currentStep);
+    }
 
-        function changeStep(stepChange) {
-            currentStep += stepChange;
-            showStep(currentStep);
-        }
-
-        showStep(currentStep);
-    </script>
+    showStep(currentStep);
+  </script>
 </body>
 </html>
+

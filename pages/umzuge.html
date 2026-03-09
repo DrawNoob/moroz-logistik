@@ -7,6 +7,7 @@
     <!-- Bootstrap -->
     <link rel="stylesheet" href="../style/bootstrap.min.css">
     <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/index-redesign.css">
     <!-- Swiper -->
     <link rel="stylesheet" href="../style/swiper-bundle.min.css">
     <!-- Fonts -->
@@ -27,51 +28,20 @@
     <body>
     
     <!---------------------------------------------- HEADER ---------------------------------------------->
-    <header>
-        <div class="main-header-container d-flex flex-column align-items-center">
-            <div class="top-header-line d-flex align-items-center justify-content-between mob-none">
-                <div class="header-quote">
-                    <i>"Erfolg hat drei Buchstaben: TUN." - Olexander Moroz</i>
-                    <!-- REAL AUTHOR: Johann Wolfgang von Goethe -->
-                </div>
-                <div class="social-media-icons">
-                    <a href="#"><img src="../assets/facebook.webp" alt="" class="social-media-icon"></a>
-                    <a href="https://www.instagram.com/morozlogistik.de/?igsh=cWg1Z3F5czdpb2My#">
-                        <img src="./../assets/instagram.webp" alt="" class="social-media-icon">
-                    </a>
-                    <a href="#"><img src="../assets/twitter.webp" alt="" class="social-media-icon"></a>
-                </div>
-            </div>
-            <div class="bottom-header-line d-flex align-items-center justify-content-between mob-none">
-                <ul class="navigation-header mb-0">
-                    <li class="link_animation"><a class="text-white active" href="../index.html">Startseite</a></li>
-                    <li class="link_animation"><a class="text-white" href="../index.html#info-place">Über uns</a></li>
-                    <li class="link_animation"><a class="text-white" href="../index.html#info-block">Dienstleistungen</a></li>
-                    <li class="link_animation"><a class="text-white" href="contact-us.html">Kontaktieren Sie uns</a></li>
-                </ul>
-                <a href="tel:+49 157 31344930" class="phone-number-header">
-                    <img class="call-icon" src="../assets/call.gif" alt="">
-                    +49 157 31344930
-                </a>
-            </div>
-            <!-- Burger -->
-            <div class="menu-btn desc-none">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu">
-                <nav>
-                    <ul class="d-flex flex-column gap-5 text-center p-0">
-                        <li><a href="../index.html">Startseite</a></li>
-                        <li><a href="../index.html#info-place">Über uns</a></li>
-                        <li><a href="../index.html#info-block">Dienstleistungen</a></li>
-                        <li><a href="contact-us.html">Kontaktieren Sie uns</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </header>
+    <header class="site-header" data-reveal>
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../index.html">
+      <img src="../assets/main-logo.webp" alt="Moroz Logistik">
+    </a>
+    <nav class="desktop-nav">
+      <a href="../index.html#about">Uber uns</a>
+      <a href="../index.html#services">Leistungen</a>
+      <a href="../index.html#gallery">Galerie</a>
+      <a href="contact-us.html">Kontakt</a>
+    </nav>
+    <a class="phone-cta" href="tel:+4915731344930">+49 157 31344930</a>
+</div>
+</header>
 
     <!----------------------------------------------  MAIN  ---------------------------------------------->
     <main>
@@ -120,34 +90,27 @@
     </main>
 
     <!---------------------------------------------- FOOTER ---------------------------------------------->
-    <footer>
-        <div class="main-footer-container w-100 d-flex mob-col justify-content-between">
-            <div class="logo-footer d-flex w-25 mob-w-100">
-                <img class="footer-logo" src="../assets/main-logo.webp" alt="">
-            </div>
-            <ul class="navigation-footer w-25 mb-0 d-flex flex-column gap-4 mob-w-100">
-                <li><a class="" href="../index.html">Startseite</a></li>
-                <li><a class="" href="../index.html#info-place">Über uns</a></li>
-                <li><a class="" href="../index.html#info-block">Dienstleistungen</a></li>
-                <li><a class="" href="contact-us.html">Kontaktieren Sie uns</a></li>
-            </ul>
-            <div class="d-flex flex-column w-25 gap-3 align-items-end mob-w-100 foot-cont">
-                <div class="d-flex gap-3">
-                    <a href="#"><img src="../assets/facebook.webp" alt="" class="social-media-icon"></a>
-                                        <a href="https://www.instagram.com/morozlogistik.de/?igsh=cWg1Z3F5czdpb2My#">
-                        <img src="./../assets/instagram.webp" alt="" class="social-media-icon">
-                    </a>
-                    <a href="#"><img src="../assets/twitter.webp" alt="" class="social-media-icon"></a>
-                </div>
-                <p class="footer-contact mt-3"><a class="link_animation" href="tel:+49 157 31344930">+49 157 31344930</a></p>
-                <p class="footer-contact"><a class="link_animation" href="mailto::MorozLogistik@gmail.com">MorozLogistik@gmail.com</a></p>
-                <p class="footer-contact"><a class="link_animation" href="impressum.html">Impressum</a></p>
-                <p class="footer-contact"><a class="link_animation" href="datenschutz.html">Datenschutzerklärung</a></p>
-            </div>
-        </div>
-    </footer>
+    <footer class="site-footer" data-reveal>
+  <div class="wrap footer-grid">
+    <img src="../assets/main-logo.webp" alt="Moroz Logistik">
+    <nav>
+      <a href="../index.html#about">Uber uns</a>
+      <a href="../index.html#services">Leistungen</a>
+      <a href="contact-us.html">Kontakt</a>
+    </nav>
+    <div>
+      <a href="tel:+4915731344930">+49 157 31344930</a>
+      <a href="mailto:MorozLogistik@gmail.com">MorozLogistik@gmail.com</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </div>
+</footer>
     <!-- JS Script's here -->
     <script src="../js/bootstrap.min.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>
+
+
+
