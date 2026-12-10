@@ -4,8 +4,7 @@ title: 'Moroz Logistik'
 subtitle: 'Unterstützung für die Gemeinschaft durch soziale Partnerschaften'
 seoTitle: 'Soziale Partnerschaften | Moroz Logistik'
 description: 'Moroz Logistik gibt gut erhaltene Möbel, Bücher und mehr an soziale Partner weiter – nachhaltig und gemeinnützig.'
-icon: ../../assets/images/icons/kindness.webp
-iconAlt: 'Soziale Partner Symbol'
+icon: heart
 order: 6
 ---
 

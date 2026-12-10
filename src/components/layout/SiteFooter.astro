@@ -2,46 +2,57 @@
 import { Image } from 'astro:assets';
 import { fullAddress, site } from '@/config/site';
 import { legalNav, mainNav } from '@/data/navigation';
-import logo from '@/assets/images/logo.webp';
+import logoFull from '@/assets/images/logo-full.webp';
 
 const year = new Date().getFullYear();
-const col =
-  'grid content-start gap-2.5 rounded-[14px] border border-[#2d3135] bg-linear-155 from-[rgb(35_36_39/0.74)] to-[rgb(19_20_22/0.95)] p-4 text-[0.94rem]';
-const colTitle = 'mb-2 text-[0.86rem] tracking-[0.08em] text-[#eef4fb] uppercase';
-const link =
-  'link-underline w-fit text-muted transition hover:translate-x-0.5 hover:text-[#f4f8fc]';
+const colTitle = 'text-[0.74rem] font-semibold tracking-[0.22em] text-steel uppercase';
+const link = 'link-silver w-fit text-silver-2';
+const icon = 'mt-0.5 size-[18px] shrink-0 text-steel';
 ---
 
-<footer
-  class="border-t border-[rgb(92_219_144/0.26)] pt-11 pb-5"
-  style="background: radial-gradient(circle at 10% 0, rgb(62 146 102 / 0.15), transparent 36%), linear-gradient(180deg, #141516 0%, #0f1011 100%);"
->
-  <div class="wrap grid gap-5 lg:grid-cols-3">
-    <div class={col}>
-      <a
-        href="/"
-        class="w-fit rounded-xl transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgb(35_135_88/0.28)]"
-        aria-label="Zur Startseite"
-      >
+<footer class="relative isolate overflow-hidden bg-night-2 text-[0.95rem]">
+  <div class="hairline h-px" aria-hidden="true"></div>
+
+  <!-- Hexagon from the logo mark, as a faint watermark -->
+  <svg
+    class="pointer-events-none absolute -top-24 -right-28 -z-10 w-[min(560px,90vw)] text-white/[0.035]"
+    viewBox="0 0 100 115.5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.2"
+    aria-hidden="true"
+  >
+    <polygon points="50,1 99,29.3 99,86.2 50,114.5 1,86.2 1,29.3"></polygon>
+    <polygon points="50,18 84,37.6 84,77.9 50,97.5 16,77.9 16,37.6"></polygon>
+    <path d="M50 57.7 L50 114.5 M50 57.7 L99 29.3 M50 57.7 L1 29.3"></path>
+  </svg>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-[radial-gradient(ellipse_at_50%_0,rgb(200_210_225/0.07),transparent_70%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="wrap grid gap-10 pt-14 pb-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr]">
+    <div class="grid content-start justify-items-start gap-5">
+      <a href="/" class="transition-opacity hover:opacity-85" aria-label="Zur Startseite">
         <Image
-          src={logo}
+          src={logoFull}
           alt={site.name}
-          width={112}
-          height={112}
+          width={150}
           densities={[1, 2]}
-          class="size-28 rounded-xl border border-white/12 shadow-[0_6px_14px_rgb(0_0_0/0.3)]"
+          class="h-auto w-[150px]"
         />
       </a>
-      <p class="mt-1 text-[0.92rem] text-[#bcc6d0]">
+      <p class="max-w-[34ch] text-silver-2">
         Haushaltsauflösung, Entrümpelung und Entsorgung in Frankfurt am Main und Umgebung.
       </p>
-      <button type="button" class="btn btn-soft mt-1 min-h-10 w-fit px-3.5" data-open-lead>
+      <button type="button" class="btn btn-silver min-h-11 px-5 text-sm" data-open-lead>
         Anfrage senden
       </button>
     </div>
 
-    <nav class={col} aria-label="Footer Navigation">
+    <nav class="grid content-start gap-3" aria-label="Footer Navigation">
       <h2 class={colTitle}>Navigation</h2>
+      <div class="hairline mb-1 h-px w-12" aria-hidden="true"></div>
       {mainNav.map((item) => (
         <a href={item.href} class={link}>
           {item.label}
@@ -49,43 +60,82 @@ const link =
       ))}
     </nav>
 
-    <div class={col}>
+    <div class="grid content-start gap-3">
       <h2 class={colTitle}>Kontakt</h2>
-      <a href={site.phone.href} class={link}>
-        {site.phone.display}
+      <div class="hairline mb-1 h-px w-12" aria-hidden="true"></div>
+      <a href={site.phone.href} class="flex gap-3 text-silver transition hover:text-white">
+        <svg
+          class={icon}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+        </svg>
+        <span class="font-semibold">{site.phone.display}</span>
       </a>
-      <a href={`mailto:${site.email}`} class={link}>
-        {site.email}
+      <a href={`mailto:${site.email}`} class="flex gap-3 text-silver-2 transition hover:text-white">
+        <svg
+          class={icon}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 6-10 7L2 6"></path>
+        </svg>
+        <span class="break-all">{site.email}</span>
       </a>
-      <a href={site.address.mapsUrl} target="_blank" rel="noopener" class={link}>
-        {fullAddress}
+      <a
+        href={site.address.mapsUrl}
+        target="_blank"
+        rel="noopener"
+        class="flex gap-3 text-silver-2 transition hover:text-white"
+      >
+        <svg
+          class={icon}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+        <span>{fullAddress}</span>
       </a>
-      <div class="mt-2 flex flex-wrap gap-2 text-[0.74rem] text-[#dff3e8]">
-        <span class="rounded-full border border-[#345945] bg-accent/12 px-2.5 py-1.5">
-          24/7 erreichbar
-        </span>
-        <span class="rounded-full border border-[#345945] bg-accent/12 px-2.5 py-1.5">
+      <div class="mt-2 flex flex-wrap gap-2 text-[0.72rem] tracking-[0.12em] text-silver-2 uppercase">
+        <span class="rounded-full border border-white/12 px-3 py-1.5">24/7 erreichbar</span>
+        <span class="rounded-full border border-white/12 px-3 py-1.5">
           Frankfurt &amp; Umgebung
         </span>
       </div>
     </div>
   </div>
 
-  <div class="wrap mt-4 flex flex-col gap-3 border-t border-[#2a2d31] pt-3.5 text-[0.86rem] text-[#aeb7c1] sm:flex-row sm:items-center sm:justify-between">
-    <span>
-      &copy; {year} {site.name}
-    </span>
-    <div class="flex flex-wrap gap-3.5">
-      {legalNav.map((item) => (
-        <a href={item.href} class={link}>
-          {item.label}
-        </a>
-      ))}
-      {site.gaMeasurementId && (
-        <button type="button" class={link} data-cookie-settings>
-          Cookie-Einstellungen
-        </button>
-      )}
+  <div class="wrap">
+    <div class="hairline h-px" aria-hidden="true"></div>
+    <div class="flex flex-col gap-3 py-5 text-[0.8rem] tracking-[0.06em] text-steel sm:flex-row sm:items-center sm:justify-between">
+      <span>
+        &copy; {year} {site.name}
+      </span>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        {legalNav.map((item) => (
+          <a href={item.href} class="link-silver hover:text-silver">
+            {item.label}
+          </a>
+        ))}
+        {site.gaMeasurementId && (
+          <button type="button" class="link-silver hover:text-silver" data-cookie-settings>
+            Cookie-Einstellungen
+          </button>
+        )}
+      </div>
     </div>
   </div>
 </footer>

@@ -1,0 +1,43 @@
+---
+/**
+ * Horizontal logo lockup: hexagon mark + "MOROZ / LOGISTIK" wordmark.
+ * Both are transparent cut-outs of src/assets/images/logo-redesign.webp, so the
+ * logo sits directly on the dark brand background without a box around it.
+ */
+import { Image } from 'astro:assets';
+import mark from '@/assets/images/logo-mark.webp';
+import wordmark from '@/assets/images/logo-wordmark.webp';
+
+interface Props {
+  /** Height of the hexagon mark in px; the wordmark scales with it. */
+  height?: number;
+  eager?: boolean;
+  class?: string;
+}
+
+const { height = 52, eager = false, class: className } = Astro.props;
+const markWidth = Math.round((height * mark.width) / mark.height);
+const wordHeight = Math.round(height * 0.62);
+const wordWidth = Math.round((wordHeight * wordmark.width) / wordmark.height);
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<span class:list={['inline-flex items-center gap-3', className]}>
+  <Image
+    src={mark}
+    alt=""
+    width={markWidth}
+    height={height}
+    densities={[1, 2]}
+    loading={loading}
+    class="drop-shadow-[0_2px_6px_rgb(0_0_0/0.6)]"
+  />
+  <Image
+    src={wordmark}
+    alt="Moroz Logistik"
+    width={wordWidth}
+    height={wordHeight}
+    densities={[1, 2]}
+    loading={loading}
+  />
+</span>

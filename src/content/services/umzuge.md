@@ -4,8 +4,7 @@ title: 'Umzugsservice von Moroz Logistik'
 subtitle: 'Ihr Partner für stressfreie Umzüge'
 seoTitle: 'Umzugsservice in Frankfurt | Moroz Logistik'
 description: 'Stressfreie Umzüge in Frankfurt und Umgebung: Planung, Verpackung, Transport und Möbelmontage von Moroz Logistik.'
-icon: ../../assets/images/icons/moving-truck.webp
-iconAlt: 'Umzugsservice Symbol'
+icon: truck
 order: 8
 ---
 

@@ -4,8 +4,7 @@ title: 'Umweltgerechte Entsorgung von Moroz Logistik'
 subtitle: 'Nachhaltige Lösungen für Abfall und Müll'
 seoTitle: 'Entsorgung in Frankfurt | Moroz Logistik'
 description: 'Fachgerechte und umweltfreundliche Entsorgung durch Moroz Logistik. Zuverlässig, sauber und termingerecht.'
-icon: ../../assets/images/icons/eco-friendly.webp
-iconAlt: 'Entsorgung Service Symbol'
+icon: trash
 order: 2
 ---
 

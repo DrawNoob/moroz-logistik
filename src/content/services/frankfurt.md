@@ -4,8 +4,7 @@ title: 'Moroz Logistik'
 subtitle: 'Ihr Partner für Frankfurt und darüber hinaus'
 seoTitle: 'Servicegebiet Frankfurt & Rhein-Main | Moroz Logistik'
 description: 'Moroz Logistik ist im Rhein-Main-Gebiet und im Landkreis Offenbach tätig – und auf Wunsch auch darüber hinaus.'
-icon: ../../assets/images/icons/way.webp
-iconAlt: 'Einsatzgebiet Frankfurt und Umgebung'
+icon: pin
 order: 7
 ---
 

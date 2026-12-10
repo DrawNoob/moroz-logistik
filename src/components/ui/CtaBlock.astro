@@ -13,13 +13,13 @@ const { showPhone = true } = Astro.props;
       Mehr Info:
       <a
         href={site.phone.href}
-        class="rounded-full border border-[#4b4b4b] bg-[#222] px-3 py-2 font-bold text-[#f2f5f8] transition hover:text-accent"
+        class="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-bold text-silver transition hover:border-white/40 hover:text-white"
       >
         {site.phone.display}
       </a>
     </p>
   )}
-  <h2 class="text-xl font-bold text-[#e5e5e5] md:text-2xl">
+  <h2 class="text-xl font-bold text-silver md:text-2xl">
     Füllen Sie das Formular mit den Details Ihrer Bestellung aus
   </h2>
   <button type="button" class="btn btn-primary" data-open-lead>

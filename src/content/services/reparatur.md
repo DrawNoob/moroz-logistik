@@ -4,8 +4,7 @@ title: 'Professionelle Reparaturen von Moroz Logistik'
 subtitle: 'Verlängern Sie die Lebensdauer Ihrer Wohnung und Möbel'
 seoTitle: 'Reparaturservice in Frankfurt | Moroz Logistik'
 description: 'Professionelle Reparaturen für Wohnung und Möbel von Moroz Logistik – sorgfältig, transparent und termingerecht.'
-icon: ../../assets/images/icons/mechanic.webp
-iconAlt: 'Reparaturservice Symbol'
+icon: wrench
 order: 4
 ---
 

@@ -4,8 +4,7 @@ title: 'Rückführung der Wohnung von Moroz Logistik'
 subtitle: 'Ihre Wohnung in den ursprünglichen Zustand zurückbringen'
 seoTitle: 'Wohnungsrückführung in Frankfurt | Moroz Logistik'
 description: 'Rückbau und Rückführung von Wohnungen in den ursprünglichen Zustand: Tapeten, Böden und mehr – termingerecht erledigt.'
-icon: ../../assets/images/icons/wallpaper.webp
-iconAlt: 'Wohnungsrückführung Symbol'
+icon: roller
 order: 3
 ---
 

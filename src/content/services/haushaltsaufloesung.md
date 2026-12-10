@@ -4,8 +4,7 @@ title: 'Haushaltsauflösung von Moroz Logistik'
 subtitle: 'Diskret, schnell und besenrein in Frankfurt'
 seoTitle: 'Haushaltsauflösung in Frankfurt | Moroz Logistik'
 description: 'Haushaltsauflösung in Frankfurt und Umgebung: Wohnung, Haus, Keller und Nachlass komplett geräumt – Festpreis nach Besichtigung, besenreine Übergabe.'
-icon: ../../assets/images/icons/moving-truck.webp
-iconAlt: 'Haushaltsauflösung Symbol'
+icon: package
 order: 1
 ---
 

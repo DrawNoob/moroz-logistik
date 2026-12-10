@@ -1,4 +1,5 @@
 ---
+import HexIcon from '@/components/ui/HexIcon.astro';
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render } from 'astro:content';
 import CtaBlock from '@/components/ui/CtaBlock.astro';
@@ -37,15 +38,12 @@ const { data } = entry;
     </nav>
 
     <header class="flex flex-col items-center gap-4 text-center md:flex-row md:text-left">
-      <img
-        src={data.icon.src}
-        width="78"
-        height="78"
-        alt={data.iconAlt}
-        class="size-[78px] shrink-0 object-cover"
-      />
-      <h1 class="font-display text-[clamp(2rem,5vw,3.2rem)] leading-tight tracking-[0.03em]">
-        {data.title}:<span class="block">{data.subtitle}</span>
+      <HexIcon name={data.icon} size={72} />
+      <h1 class="font-display text-[clamp(1.4rem,3.4vw,2.3rem)] leading-tight tracking-[0.02em]">
+        {data.title}
+        <span class="mt-2 block font-sans text-[clamp(1rem,1.8vw,1.25rem)] font-medium tracking-normal text-silver-2 normal-case">
+          {data.subtitle}
+        </span>
       </h1>
     </header>
 
@@ -61,7 +59,7 @@ const { data } = entry;
   .prose-service :global(p) {
     margin-top: 1.25em;
     line-height: 1.65;
-    color: #d0d0d0;
+    color: #c5ccd5;
   }
   .prose-service :global(strong) {
     color: var(--color-accent);

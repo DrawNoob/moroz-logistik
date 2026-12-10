@@ -4,8 +4,7 @@ title: 'Kurzfristige Termine von Moroz Logistik'
 subtitle: 'Flexibler Service auch am Wochenende'
 seoTitle: 'Kurzfristige Termine & Wochenend-Service | Moroz Logistik'
 description: 'Flexible und kurzfristige Termine – auch am Wochenende – für Haushaltsauflösung, Entsorgung und weitere Leistungen.'
-icon: ../../assets/images/icons/meeting.webp
-iconAlt: 'Kurzfristige Termine Symbol'
+icon: calendar
 order: 5
 ---
 

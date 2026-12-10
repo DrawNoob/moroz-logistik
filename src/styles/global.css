@@ -3,7 +3,7 @@
 @import '@fontsource/manrope/500.css';
 @import '@fontsource/manrope/700.css';
 @import '@fontsource/manrope/800.css';
-@import '@fontsource/bebas-neue/400.css';
+@import '@fontsource-variable/montserrat/wght.css';
 
 @import 'tailwindcss';
 
@@ -12,17 +12,26 @@
 /* ------------------------------------------------------------------ */
 @theme {
   --font-sans: 'Manrope', Arial, sans-serif;
-  --font-display: 'Bebas Neue', sans-serif;
+  /* Wide geometric caps, like "LOGISTIK" in the logo */
+  --font-display: 'Montserrat Variable', 'Manrope', sans-serif;
 
-  --color-bg: #121212;
-  --color-bg-soft: #1a1a1a;
-  --color-card: #202020;
-  --color-text: #ecf2f8;
-  --color-muted: #b3b3b3;
-  --color-accent: #36d084;
-  --color-accent-2: #9afc64;
-  --color-ink: #0b131c;
-  --color-line: #353535;
+  /* Palette from the logo: brushed silver on blue-black. "accent" = silver. */
+  --color-bg: #0b0d11;
+  --color-bg-soft: #11141a;
+  --color-card: #151920;
+  --color-text: #eef1f5;
+  --color-muted: #a5adb8;
+  --color-accent: #e9edf2;
+  --color-accent-2: #aab3be;
+  --color-ink: #0b0d11;
+  --color-line: #262b33;
+
+  /* Brand (from the logo): brushed silver on blue-black */
+  --color-night: #0b0d11;
+  --color-night-2: #07080b;
+  --color-silver: #e9edf2;
+  --color-silver-2: #aab3be;
+  --color-steel: #808a96;
 
   --radius-card: 18px;
   --container-site: 1180px;
@@ -50,13 +59,13 @@
   }
   @keyframes cta-pulse {
     0% {
-      box-shadow: 0 0 0 0 rgb(15 90 56 / 0.45);
+      box-shadow: 0 0 0 0 rgb(11 13 17 / 0.45);
     }
     70% {
-      box-shadow: 0 0 0 9px rgb(15 90 56 / 0);
+      box-shadow: 0 0 0 9px rgb(11 13 17 / 0);
     }
     100% {
-      box-shadow: 0 0 0 0 rgb(15 90 56 / 0);
+      box-shadow: 0 0 0 0 rgb(11 13 17 / 0);
     }
   }
 }
@@ -68,14 +77,14 @@
   html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #4ed58e #111214;
+    scrollbar-color: #6b7581 #07080b;
     overflow-x: clip;
   }
 
   body {
     @apply font-sans text-text antialiased;
     line-height: 1.5;
-    background: radial-gradient(circle at 20% 0, #2f2f2f 0%, #121212 42%), var(--color-bg);
+    background: radial-gradient(ellipse at 20% 0, #1b2029 0%, #0b0d11 46%), var(--color-bg);
     overflow-x: clip;
   }
 
@@ -119,76 +128,101 @@
     @apply py-16 md:py-22;
   }
 
+  /* Small caps label with a silver hairline in front */
   .kicker {
-    @apply text-[0.8rem] tracking-[0.14em] text-accent uppercase;
+    @apply inline-flex items-center gap-3 text-[0.74rem] font-semibold tracking-[0.24em] text-silver-2 uppercase;
+  }
+  .kicker::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, transparent, var(--color-silver));
+  }
+
+  .font-display,
+  .heading-display {
+    text-transform: uppercase;
+    font-weight: 700;
   }
 
   .heading-display {
-    @apply font-display text-[clamp(1.9rem,5vw,3.4rem)] leading-tight tracking-[0.03em];
+    @apply font-display text-[clamp(1.35rem,3.2vw,2.2rem)] leading-tight tracking-[0.02em];
   }
 
-  .surface {
-    @apply rounded-card border border-line shadow-[inset_0_1px_0_rgb(255_255_255/0.05)];
-    background: linear-gradient(
-      145deg,
-      rgb(40 40 42 / 0.78) 0%,
-      rgb(23 23 24 / 0.92) 58%,
-      rgb(18 18 18 / 0.98) 100%
-    );
+  /* Metallic text, like the wordmark */
+  .text-metal {
+    background: linear-gradient(180deg, #ffffff 0%, #e4e8ee 45%, #9ea8b4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .surface-green {
-    @apply rounded-card border border-line shadow-[inset_0_1px_0_rgb(255_255_255/0.04)];
-    background: linear-gradient(
-      140deg,
-      rgb(37 43 39 / 0.52) 0%,
-      rgb(30 30 31 / 0.92) 48%,
-      rgb(18 18 18 / 0.98) 100%
-    );
-  }
-
+  /* Cards: dark steel with a thin top highlight (light on brushed metal) */
+  .surface,
+  .surface-green,
   .surface-warm {
     @apply rounded-card border border-line;
     background: linear-gradient(
       150deg,
-      rgb(46 43 35 / 0.38) 0%,
-      rgb(28 29 30 / 0.94) 45%,
-      rgb(18 18 18 / 0.98) 100%
+      rgb(30 35 43 / 0.82) 0%,
+      rgb(18 21 27 / 0.94) 52%,
+      rgb(12 14 18 / 0.98) 100%
     );
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .surface-warm {
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.04),
-      0 18px 34px rgb(0 0 0 / 0.2);
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 24px 48px rgb(0 0 0 / 0.3);
   }
 
   .btn {
     @apply inline-flex min-h-12 items-center justify-center rounded-full border border-transparent px-5 font-bold transition duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50;
   }
 
-  .btn-primary {
-    @apply text-ink hover:shadow-[0_14px_28px_rgb(23_95_62/0.42)];
-    background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  /* Main call to action: polished silver */
+  .btn-primary,
+  .btn-silver {
+    @apply text-night shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_8px_20px_rgb(0_0_0/0.35)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_14px_28px_rgb(180_195_215/0.18)];
+    background: linear-gradient(180deg, #ffffff 0%, #dfe4ea 48%, #b9c1cb 100%);
   }
 
-  .btn-ghost {
-    @apply border-line bg-[rgb(24_24_24/0.78)] text-text hover:border-accent;
+  /* Secondary: steel outline */
+  .btn-ghost,
+  .btn-soft,
+  .btn-steel {
+    @apply border-white/18 bg-white/[0.03] text-silver hover:border-white/45 hover:bg-white/[0.06];
   }
 
-  .btn-soft {
-    @apply border-[rgb(92_219_144/0.45)] text-[#eaf7ef] hover:border-[rgb(124_243_174/0.72)] hover:shadow-[0_12px_26px_rgb(21_93_59/0.34)];
-    background: linear-gradient(120deg, rgb(54 208 132 / 0.22), rgb(154 252 100 / 0.16));
+  /* 1px brushed-metal line: transparent → silver → transparent */
+  .hairline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(233 237 242 / 0.38) 30%,
+      rgb(233 237 242 / 0.55) 50%,
+      rgb(233 237 242 / 0.38) 70%,
+      transparent
+    );
+  }
+
+  .link-silver {
+    @apply relative transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-silver after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100;
   }
 
   .field {
-    @apply w-full rounded-xl border border-[#3d3d3d] px-3 py-2.5 text-[#edf3fa] outline-none placeholder:text-muted/70 focus:border-accent;
-    background: linear-gradient(145deg, rgb(43 43 45 / 0.74), rgb(23 23 24 / 0.96));
+    @apply w-full rounded-xl border border-line px-3 py-2.5 text-text outline-none placeholder:text-muted/70 focus:border-silver-2;
+    background: linear-gradient(145deg, rgb(28 32 39 / 0.8), rgb(14 16 21 / 0.96));
   }
 
   .field-label {
-    @apply text-[0.78rem] tracking-[0.08em] text-[#ced7e1] uppercase;
+    @apply text-[0.74rem] tracking-[0.14em] text-silver-2 uppercase;
   }
 
   .link-underline {
-    @apply relative after:absolute after:bottom-0.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-linear-to-r after:from-accent after:to-accent-2 after:transition-transform after:duration-300 hover:after:scale-x-100;
+    @apply relative after:absolute after:bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-linear-to-r after:from-silver after:to-silver-2 after:transition-transform after:duration-300 hover:after:scale-x-100;
   }
 
   /* Native <dialog> used for popups/lightbox */

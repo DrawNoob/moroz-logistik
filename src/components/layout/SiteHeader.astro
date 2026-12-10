@@ -1,59 +1,52 @@
 ---
-import { Image } from 'astro:assets';
 import { site } from '@/config/site';
 import { mainNav } from '@/data/navigation';
-import logo from '@/assets/images/logo.webp';
+import BrandLogo from '@/components/ui/BrandLogo.astro';
 ---
 
-<header
-  class="sticky top-0 z-60 border-b border-line bg-[rgb(20_20_20/0.9)] backdrop-blur-md"
-  data-site-header
->
-  <div class="wrap flex min-h-[90px] items-center gap-3 lg:gap-6">
+<header class="sticky top-0 z-60 bg-[rgb(11_13_17/0.86)] backdrop-blur-md" data-site-header>
+  <div class="wrap flex min-h-[78px] items-center gap-3 lg:gap-8">
     <a
       href="/"
-      class="inline-flex shrink-0 overflow-hidden rounded-xl border border-white/12 shadow-[0_6px_14px_rgb(0_0_0/0.35)] transition hover:border-white/25"
+      class="shrink-0 transition-opacity hover:opacity-85"
       aria-label={`${site.name} – Startseite`}
     >
-      <Image
-        src={logo}
-        alt={site.name}
-        width={72}
-        height={72}
-        densities={[1, 2]}
-        class="size-[72px]"
-        loading="eager"
-      />
+      <BrandLogo height={50} eager class="max-[380px]:[&>img:last-child]:hidden" />
     </a>
 
-    <nav class="ml-auto hidden gap-6 lg:flex" aria-label="Hauptnavigation">
+    <nav class="ml-auto hidden gap-7 lg:flex" aria-label="Hauptnavigation">
       {mainNav.map((link) => (
         <a
           href={link.href}
-          class="link-underline inline-flex min-h-[38px] items-center text-muted transition hover:-translate-y-px hover:text-[#f4f8fc]"
+          class="link-silver inline-flex min-h-[38px] items-center text-[0.8rem] font-semibold tracking-[0.16em] text-silver-2 uppercase"
         >
           {link.label}
         </a>
       ))}
     </nav>
 
-    <button
-      type="button"
-      class="btn btn-soft hidden min-h-0 py-2.5 text-sm lg:inline-flex"
-      data-open-lead
-    >
-      Schnellanfrage
-    </button>
-    <a
-      href={site.phone.href}
-      class="btn hidden min-h-0 border-line py-2.5 text-sm text-[#e8edf2] hover:border-[rgb(95_198_138/0.8)] hover:shadow-[0_10px_24px_rgb(16_64_42/0.38)] lg:inline-flex"
-    >
-      {site.phone.display}
-    </a>
+    <div class="hidden items-center gap-2.5 lg:flex">
+      <a href={site.phone.href} class="btn btn-steel min-h-11 gap-2 px-4 text-sm">
+        <svg
+          class="size-4 opacity-80"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+        </svg>
+        {site.phone.display}
+      </a>
+      <button type="button" class="btn btn-silver min-h-11 px-5 text-sm" data-open-lead>
+        Schnellanfrage
+      </button>
+    </div>
 
     <button
       type="button"
-      class="menu-btn ml-auto size-[50px] rounded-[14px] border border-[#3f3f3f] bg-linear-160 from-[rgb(35_35_35/0.96)] to-[rgb(22_22_22/0.96)] shadow-[0_10px_24px_rgb(0_0_0/0.34)] lg:hidden"
+      class="menu-btn ml-auto size-12 rounded-xl border border-white/15 bg-white/[0.03] transition hover:border-white/40 lg:hidden"
       aria-label="Navigation öffnen"
       aria-expanded="false"
       aria-controls="mobile-drawer"
@@ -64,66 +57,74 @@ import logo from '@/assets/images/logo.webp';
       <span></span>
     </button>
   </div>
+  <div class="hairline h-px" aria-hidden="true"></div>
 
   <div
-    class="drawer-backdrop fixed inset-0 z-[70] bg-black/55 opacity-0 transition-opacity duration-300 lg:hidden"
+    class="drawer-backdrop fixed inset-0 z-[70] bg-black/60 opacity-0 transition-opacity duration-300 lg:hidden"
     data-menu-backdrop
     hidden
   ></div>
 
   <nav
     id="mobile-drawer"
-    class="drawer fixed top-0 right-0 z-[75] h-dvh w-[min(88vw,360px)] border-l border-[#414141] bg-linear-170 from-[#1a1a1a] to-[#121212] px-4 pt-[92px] pb-5 lg:hidden"
+    class="drawer fixed top-0 right-0 z-[75] flex h-dvh w-[min(88vw,360px)] flex-col border-l border-white/10 bg-night-2 px-5 pt-5 pb-6 lg:hidden"
     aria-label="Mobile Navigation"
     data-menu-drawer
     inert
   >
-    <button
-      type="button"
-      class="absolute top-[18px] right-3.5 size-[42px] rounded-xl border border-[#444] bg-[#202020] text-3xl leading-none text-[#f1f5fa]"
-      aria-label="Navigation schließen"
-      data-menu-close
-    >
-      &times;
-    </button>
+    <div class="flex items-center justify-between">
+      <BrandLogo height={40} />
+      <button
+        type="button"
+        class="size-11 rounded-xl border border-white/15 text-3xl leading-none text-silver transition hover:border-white/40"
+        aria-label="Navigation schließen"
+        data-menu-close
+      >
+        &times;
+      </button>
+    </div>
+    <div class="hairline mt-5 mb-3 h-px" aria-hidden="true"></div>
+
     {mainNav.map((link) => (
       <a href={link.href} class="drawer-link">
         {link.label}
+        <span aria-hidden="true" class="text-steel">
+          →
+        </span>
       </a>
     ))}
-    <button
-      type="button"
-      class="drawer-link drawer-link--accent mt-4 w-full font-bold"
-      data-open-lead
-    >
-      Schnellanfrage
-    </button>
-    <a href={site.phone.href} class="drawer-link drawer-link--accent mt-4 font-bold">
-      {site.phone.display}
-    </a>
+
+    <div class="mt-auto grid gap-2.5 pt-6">
+      <button type="button" class="btn btn-silver w-full" data-open-lead>
+        Schnellanfrage
+      </button>
+      <a href={site.phone.href} class="btn btn-steel w-full">
+        {site.phone.display}
+      </a>
+    </div>
   </nav>
 </header>
 
 <style>
   .menu-btn span {
     display: block;
-    width: 22px;
-    height: 2px;
+    width: 20px;
+    height: 1.5px;
     margin: 5px auto;
     border-radius: 999px;
-    background: #f0f5fb;
+    background: var(--color-silver);
     transition:
       transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
       opacity 0.2s ease;
   }
   .menu-btn[aria-expanded='true'] span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(6.5px) rotate(45deg);
   }
   .menu-btn[aria-expanded='true'] span:nth-child(2) {
     opacity: 0;
   }
   .menu-btn[aria-expanded='true'] span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    transform: translateY(-6.5px) rotate(-45deg);
   }
 
   .drawer {
@@ -140,27 +141,23 @@ import logo from '@/assets/images/logo.webp';
   .drawer-link {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     min-height: 56px;
-    margin-top: 10px;
-    padding: 0 16px;
-    border: 1px solid #393939;
-    border-radius: 14px;
-    background: #1f1f1f;
-    color: #e9edf2;
-    text-align: left;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    color: var(--color-silver);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     opacity: 0;
     transform: translateX(18px);
     transition:
       transform 0.35s ease,
       opacity 0.28s ease,
-      border-color 0.2s ease;
+      color 0.2s ease;
   }
   .drawer-link:hover {
-    border-color: #62c68c;
-  }
-  .drawer-link--accent {
-    border-color: rgb(104 224 152 / 0.56);
-    background: linear-gradient(120deg, rgb(54 208 132 / 0.22), rgb(154 252 100 / 0.18));
+    color: #fff;
   }
   .drawer.is-open .drawer-link {
     opacity: 1;

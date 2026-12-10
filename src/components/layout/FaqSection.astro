@@ -7,8 +7,8 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 
 <section class="section border-t border-line" id="faq" data-reveal>
   <div class="wrap">
-    <p class="kicker">FAQ Entsorgung</p>
-    <h2 class="heading-display mt-2.5">Häufige Fragen zur Entsorgung</h2>
+    <p class="kicker">FAQ</p>
+    <h2 class="heading-display mt-2.5">Häufige Fragen</h2>
 
     <div class="mt-5 grid gap-2.5">
       {faq.map((item) => (
@@ -16,7 +16,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
           <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2.5 px-4 font-bold [&::-webkit-details-marker]:hidden">
             {item.question}
             <span
-              class="text-xl text-accent transition-transform group-open:rotate-45"
+              class="text-xl text-silver-2 transition-transform group-open:rotate-45"
               aria-hidden="true"
             >
               +
@@ -31,14 +31,14 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
       {services.map((service) => (
         <a
           href={`/${service.id}/`}
-          class="rounded-full border border-[#3a3a3a] bg-linear-145 from-[rgb(43_43_45/0.6)] to-[rgb(23_23_24/0.95)] px-3 py-2 text-[#dfe7ef] transition hover:border-[rgb(92_219_144/0.6)] hover:text-[#f0f7ff]"
+          class="rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-2 text-sm text-silver-2 transition hover:border-white/40 hover:text-white"
         >
           {service.data.name}
         </a>
       ))}
       <a
         href="/kontakt/"
-        class="rounded-full border border-[#3a3a3a] bg-linear-145 from-[rgb(43_43_45/0.6)] to-[rgb(23_23_24/0.95)] px-3 py-2 text-[#dfe7ef] transition hover:border-[rgb(92_219_144/0.6)] hover:text-[#f0f7ff]"
+        class="rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-2 text-sm text-silver-2 transition hover:border-white/40 hover:text-white"
       >
         Kontakt
       </a>
