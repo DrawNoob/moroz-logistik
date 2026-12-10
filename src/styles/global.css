@@ -1,0 +1,219 @@
+/* Self-hosted fonts (no request to Google → GDPR-friendly) */
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
+@import '@fontsource/bebas-neue/400.css';
+
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Manrope', Arial, sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+
+  --color-bg: #121212;
+  --color-bg-soft: #1a1a1a;
+  --color-card: #202020;
+  --color-text: #ecf2f8;
+  --color-muted: #b3b3b3;
+  --color-accent: #36d084;
+  --color-accent-2: #9afc64;
+  --color-ink: #0b131c;
+  --color-line: #353535;
+
+  --radius-card: 18px;
+  --container-site: 1180px;
+
+  --animate-slow-zoom: slow-zoom 14s ease-in-out infinite alternate;
+  --animate-cta-float: cta-float 2.4s ease-in-out infinite;
+  --animate-cta-pulse: cta-pulse 1.7s ease-out infinite;
+
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes cta-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes cta-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(15 90 56 / 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 9px rgb(15 90 56 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(15 90 56 / 0);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #4ed58e #111214;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply font-sans text-text antialiased;
+    line-height: 1.5;
+    background: radial-gradient(circle at 20% 0, #2f2f2f 0%, #121212 42%), var(--color-bg);
+    overflow-x: clip;
+  }
+
+  body:has(dialog[open]),
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-2);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable components                                                 */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .wrap {
+    @apply mx-auto w-[min(var(--container-site),92vw)];
+  }
+
+  .section {
+    @apply py-16 md:py-22;
+  }
+
+  .kicker {
+    @apply text-[0.8rem] tracking-[0.14em] text-accent uppercase;
+  }
+
+  .heading-display {
+    @apply font-display text-[clamp(1.9rem,5vw,3.4rem)] leading-tight tracking-[0.03em];
+  }
+
+  .surface {
+    @apply rounded-card border border-line shadow-[inset_0_1px_0_rgb(255_255_255/0.05)];
+    background: linear-gradient(
+      145deg,
+      rgb(40 40 42 / 0.78) 0%,
+      rgb(23 23 24 / 0.92) 58%,
+      rgb(18 18 18 / 0.98) 100%
+    );
+  }
+
+  .surface-green {
+    @apply rounded-card border border-line shadow-[inset_0_1px_0_rgb(255_255_255/0.04)];
+    background: linear-gradient(
+      140deg,
+      rgb(37 43 39 / 0.52) 0%,
+      rgb(30 30 31 / 0.92) 48%,
+      rgb(18 18 18 / 0.98) 100%
+    );
+  }
+
+  .surface-warm {
+    @apply rounded-card border border-line;
+    background: linear-gradient(
+      150deg,
+      rgb(46 43 35 / 0.38) 0%,
+      rgb(28 29 30 / 0.94) 45%,
+      rgb(18 18 18 / 0.98) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 18px 34px rgb(0 0 0 / 0.2);
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border border-transparent px-5 font-bold transition duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply text-ink hover:shadow-[0_14px_28px_rgb(23_95_62/0.42)];
+    background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  }
+
+  .btn-ghost {
+    @apply border-line bg-[rgb(24_24_24/0.78)] text-text hover:border-accent;
+  }
+
+  .btn-soft {
+    @apply border-[rgb(92_219_144/0.45)] text-[#eaf7ef] hover:border-[rgb(124_243_174/0.72)] hover:shadow-[0_12px_26px_rgb(21_93_59/0.34)];
+    background: linear-gradient(120deg, rgb(54 208 132 / 0.22), rgb(154 252 100 / 0.16));
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-[#3d3d3d] px-3 py-2.5 text-[#edf3fa] outline-none placeholder:text-muted/70 focus:border-accent;
+    background: linear-gradient(145deg, rgb(43 43 45 / 0.74), rgb(23 23 24 / 0.96));
+  }
+
+  .field-label {
+    @apply text-[0.78rem] tracking-[0.08em] text-[#ced7e1] uppercase;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:bottom-0.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-linear-to-r after:from-accent after:to-accent-2 after:transition-transform after:duration-300 hover:after:scale-x-100;
+  }
+
+  /* Native <dialog> used for popups/lightbox */
+  .dialog {
+    @apply m-auto max-h-none max-w-none bg-transparent p-0 text-text;
+  }
+  .dialog::backdrop {
+    background: rgb(0 0 0 / 0.66);
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (only when JS is available)                            */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.55s ease;
+  }
+  .js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}

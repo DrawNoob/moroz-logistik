@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import { faq } from '@/data/faq';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="section border-t border-line" id="faq" data-reveal>
+  <div class="wrap">
+    <p class="kicker">FAQ Entsorgung</p>
+    <h2 class="heading-display mt-2.5">Häufige Fragen zur Entsorgung</h2>
+
+    <div class="mt-5 grid gap-2.5">
+      {faq.map((item) => (
+        <details name="faq" class="faq-item surface group overflow-hidden rounded-[14px]">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2.5 px-4 font-bold [&::-webkit-details-marker]:hidden">
+            {item.question}
+            <span
+              class="text-xl text-accent transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p class="px-4 pb-4 text-muted">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+
+    <nav class="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap" aria-label="Leistungen">
+      {services.map((service) => (
+        <a
+          href={`/${service.id}/`}
+          class="rounded-full border border-[#3a3a3a] bg-linear-145 from-[rgb(43_43_45/0.6)] to-[rgb(23_23_24/0.95)] px-3 py-2 text-[#dfe7ef] transition hover:border-[rgb(92_219_144/0.6)] hover:text-[#f0f7ff]"
+        >
+          {service.data.name}
+        </a>
+      ))}
+      <a
+        href="/kontakt/"
+        class="rounded-full border border-[#3a3a3a] bg-linear-145 from-[rgb(43_43_45/0.6)] to-[rgb(23_23_24/0.95)] px-3 py-2 text-[#dfe7ef] transition hover:border-[rgb(92_219_144/0.6)] hover:text-[#f0f7ff]"
+      >
+        Kontakt
+      </a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.28s ease,
+      content-visibility 0.28s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+  }
+</style>

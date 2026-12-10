@@ -1,0 +1,191 @@
+---
+import Honeypot from './Honeypot.astro';
+
+interface OptionGroup {
+  name: string;
+  label: string;
+  options: string[];
+}
+
+const steps: { title: string; groups: OptionGroup[] }[] = [
+  {
+    title: 'Wie groß ist der Auftrag?',
+    groups: [
+      { name: 'size', label: 'Auftragsgröße', options: ['Klein', 'Mittel', 'Groß', 'Sehr groß'] },
+    ],
+  },
+  {
+    title: 'Welche Leistung?',
+    groups: [
+      {
+        name: 'service',
+        label: 'Leistung',
+        options: ['Haushaltsauflösung', 'Entrümpelung', 'Umzug', 'Sonstiges'],
+      },
+    ],
+  },
+  {
+    title: 'Immobilie und Zugang',
+    groups: [
+      { name: 'property', label: 'Immobilie', options: ['Wohnung', 'Haus'] },
+      { name: 'elevator', label: 'Aufzug', options: ['Mit Aufzug', 'Ohne Aufzug'] },
+    ],
+  },
+];
+
+const option =
+  'flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-linear-145 from-[rgb(42_42_44/0.72)] to-[rgb(27_27_28/0.96)] p-3.5 transition has-checked:border-accent has-checked:shadow-[inset_0_0_0_1px_var(--color-accent),0_10px_20px_rgb(20_76_51/0.35)] has-focus-visible:outline-2 has-focus-visible:outline-accent-2';
+const inputLine =
+  'grid gap-2 rounded-xl border border-line bg-linear-145 from-[rgb(43_43_45/0.7)] to-[rgb(24_24_25/0.95)] px-3 py-2.5';
+const inputLabel = 'text-[0.82rem] tracking-[0.08em] text-muted uppercase';
+const inputControl = 'bg-transparent text-base text-text outline-none';
+const totalSteps = steps.length + 1;
+---
+
+<form
+  class="surface relative mt-6 p-3.5 shadow-[0_18px_38px_rgb(0_0_0/0.2)] md:p-7"
+  data-quote-form
+  aria-describedby="quote-progress"
+>
+  <p id="quote-progress" class="mb-3 text-sm text-muted" aria-live="polite" data-step-label>
+    Schritt 1 von {totalSteps}
+  </p>
+
+  {steps.map((step, index) => (
+    <fieldset data-step hidden={index !== 0}>
+      <legend class="mb-4 text-lg font-bold md:text-[1.4rem]">{step.title}</legend>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {step.groups.map((group) =>
+          group.options.map((value) => (
+            <label class={option}>
+              <input type="radio" name={group.name} value={value} class="accent-accent" required />
+              <span>{value}</span>
+            </label>
+          )),
+        )}
+      </div>
+      {index === steps.length - 1 && (
+        <div class="mt-3 grid gap-3 md:grid-cols-2">
+          <label class={inputLine}>
+            <span class={inputLabel}>Stockwerk</span>
+            <input type="text" name="floor" placeholder="z.B. 3. OG" class={inputControl} />
+          </label>
+          <label class={inputLine}>
+            <span class={inputLabel}>Foto (optional)</span>
+            <input
+              type="file"
+              name="photo"
+              accept="image/*"
+              class="rounded-[10px] border border-dashed border-line p-2 text-sm"
+            />
+          </label>
+        </div>
+      )}
+    </fieldset>
+  ))}
+
+  <fieldset data-step hidden>
+    <legend class="mb-4 text-lg font-bold md:text-[1.4rem]">Kontaktdaten</legend>
+    <div class="grid gap-3 md:grid-cols-3">
+      <label class={inputLine}>
+        <span class={inputLabel}>Name</span>
+        <input type="text" name="fullName" autocomplete="name" class={inputControl} required />
+      </label>
+      <label class={inputLine}>
+        <span class={inputLabel}>E-Mail</span>
+        <input type="email" name="email" autocomplete="email" class={inputControl} />
+      </label>
+      <label class={inputLine}>
+        <span class={inputLabel}>Telefon</span>
+        <input
+          type="tel"
+          name="phone"
+          autocomplete="tel"
+          inputmode="tel"
+          pattern="\+?[0-9 ]{8,20}"
+          title="Bitte eine gültige Telefonnummer eingeben (nur Ziffern, optional mit +)."
+          class={inputControl}
+          required
+        />
+      </label>
+    </div>
+    <Honeypot />
+    <p class="mt-3 text-xs text-muted">
+      Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer{' '}
+      <a href="/datenschutz/" class="underline">
+        Datenschutzerklärung
+      </a>{' '}
+      zu.
+    </p>
+  </fieldset>
+
+  <p class="mt-3 text-sm text-[#ff9b8a] empty:hidden" role="status" data-form-status></p>
+
+  <div class="mt-[18px] flex gap-2.5 max-md:*:flex-1 md:justify-end">
+    <button type="button" class="btn btn-ghost min-h-11" data-step-prev hidden>
+      Zurück
+    </button>
+    <button type="button" class="btn btn-ghost min-h-11" data-step-next>
+      Weiter
+    </button>
+    <button type="submit" class="btn btn-primary min-h-11" hidden>
+      Anfrage senden
+    </button>
+  </div>
+</form>
+
+<script>
+  import { bindLeadForm, findInvalidField, MAX_PHOTO_BYTES, reportInvalid } from '@/scripts/forms';
+
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+
+  if (form) {
+    const photo = form.querySelector<HTMLInputElement>('input[name="photo"]');
+    photo?.addEventListener('change', () => {
+      const file = photo.files?.[0];
+      photo.setCustomValidity(
+        file && file.size > MAX_PHOTO_BYTES ? 'Das Foto ist zu groß (max. 5 MB).' : '',
+      );
+      photo.reportValidity();
+    });
+
+    const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
+    const prev = form.querySelector<HTMLButtonElement>('[data-step-prev]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-step-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const label = form.querySelector<HTMLElement>('[data-step-label]');
+    let current = 0;
+
+    const show = (index: number, focus = true) => {
+      current = Math.max(0, Math.min(index, steps.length - 1));
+      steps.forEach((step, i) => (step.hidden = i !== current));
+      const isLast = current === steps.length - 1;
+      prev.hidden = current === 0;
+      next.hidden = isLast;
+      submit.hidden = !isLast;
+      if (label) label.textContent = `Schritt ${current + 1} von ${steps.length}`;
+      if (focus) steps[current]?.querySelector<HTMLElement>('input')?.focus();
+    };
+
+    next.addEventListener('click', () => {
+      const invalid = findInvalidField(steps[current]!);
+      if (invalid) return reportInvalid(invalid);
+      show(current + 1);
+    });
+    prev.addEventListener('click', () => show(current - 1));
+
+    bindLeadForm({
+      form,
+      source: 'quote-form',
+      beforeSubmit: () => {
+        // Hidden fieldsets are skipped by the browser, so validate step by step.
+        const invalidStep = steps.findIndex((step) => findInvalidField(step));
+        if (invalidStep === -1) return true;
+        show(invalidStep, false);
+        reportInvalid(findInvalidField(steps[invalidStep]!)!);
+        return false;
+      },
+      onSuccess: () => show(0, false),
+    });
+  }
+</script>

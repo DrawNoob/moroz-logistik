@@ -1,0 +1,57 @@
+---
+import movingTruck from '@/assets/images/icons/moving-truck.webp';
+import ecoFriendly from '@/assets/images/icons/eco-friendly.webp';
+import wallpaper from '@/assets/images/icons/wallpaper.webp';
+import kindness from '@/assets/images/icons/kindness.webp';
+
+const cards = [
+  {
+    icon: movingTruck,
+    title: 'Haushaltsentsorgung',
+    text: 'Wohnung, Keller oder Dachboden: wir räumen schnell und entsorgen alles fachgerecht.',
+  },
+  {
+    icon: ecoFriendly,
+    title: 'Sperrmüll & Mischabfall',
+    text: 'Sichere Abholung und umweltfreundliche Entsorgung von Sperrmüll, Möbeln und Restmaterialien.',
+  },
+  {
+    icon: wallpaper,
+    title: 'Entrümpelung & Nachlass',
+    text: 'Diskret, strukturiert und termintreu: komplette Auflösung mit sauberer Endübergabe.',
+  },
+  {
+    icon: kindness,
+    title: 'Gewerbeentsorgung',
+    text: 'Büros, Lager und Ladenflächen: planbare Entsorgung mit minimaler Unterbrechung im Betrieb.',
+  },
+];
+---
+
+<section class="section" id="services" data-reveal>
+  <div class="wrap">
+    <p class="kicker">Entsorgung in Frankfurt</p>
+    <h2 class="heading-display mt-2.5">4 Leistungen mit Fokus auf Entsorgung</h2>
+
+    <div class="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      {cards.map((card) => (
+        <a
+          href="/entsorgung/"
+          class="surface-green block p-[18px] transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_28px_rgb(11_43_28/0.34)]"
+        >
+          <img
+            src={card.icon.src}
+            width="52"
+            height="52"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="size-[52px] object-cover"
+          />
+          <h3 class="mt-3.5 text-[1.2rem] font-bold">{card.title}</h3>
+          <p class="mt-2 text-muted">{card.text}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

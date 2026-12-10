@@ -1,0 +1,18 @@
+{
+  "name": "moroz-logistik-forms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker: receives website form submissions and e-mails them via Resend.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "typescript": "~6.0",
+    "wrangler": "^4.172.1"
+  }
+}

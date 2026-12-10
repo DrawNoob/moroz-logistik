@@ -1,0 +1,51 @@
+---
+import PageCard from '@/components/ui/PageCard.astro';
+import { fullAddress, site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Impressum | Moroz Logistik"
+  description="Rechtliche Angaben gemäß § 5 TMG von Moroz Logistik."
+  showFaq={false}
+  schema={{
+    breadcrumbs: [
+      { name: 'Startseite', path: '/' },
+      { name: 'Impressum', path: '/impressum/' },
+    ],
+  }}
+>
+  <PageCard class="max-w-3xl">
+    <h1 class="text-center font-display text-[clamp(2rem,5vw,3.2rem)] tracking-[0.03em]">
+      Impressum
+    </h1>
+    <div class="mt-6 text-center text-lg leading-relaxed text-[#e4e7eb]">
+      <h2 class="mb-5 font-bold">Angaben gemäß § 5 TMG</h2>
+      <p>
+        <strong>{site.name}</strong>
+        <br />
+        Inhaber / Geschäftsführer: {site.owner}
+        <br />
+        Geschäftsführerin: {site.managingDirector}
+      </p>
+      <p class="mt-6">
+        Telefon:{' '}
+        <a href={site.phone.href} class="hover:text-accent">
+          {site.phone.display}
+        </a>
+        <br />
+        E-Mail:{' '}
+        <a href={`mailto:${site.email}`} class="hover:text-accent">
+          {site.email}
+        </a>
+      </p>
+      <p class="mt-6">
+        Anschrift:
+        <br />
+        <a href={site.address.mapsUrl} target="_blank" rel="noopener" class="hover:text-accent">
+          {fullAddress}
+        </a>
+      </p>
+    </div>
+  </PageCard>
+</BaseLayout>

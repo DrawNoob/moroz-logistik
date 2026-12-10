@@ -1,0 +1,94 @@
+---
+import Honeypot from './Honeypot.astro';
+---
+
+<dialog
+  id="lead-dialog"
+  class="dialog w-[min(540px,92vw)] rounded-card border border-[#3f3f3f] bg-linear-155 from-[rgb(39_39_41/0.95)] to-[rgb(22_22_23/0.98)] p-5 shadow-[0_26px_56px_rgb(0_0_0/0.42)]"
+  aria-labelledby="lead-dialog-title"
+>
+  <form method="dialog">
+    <button
+      class="absolute top-3 right-3 size-[38px] rounded-[10px] border border-[#464646] bg-[#232323] text-2xl leading-none text-[#eff5fb]"
+      aria-label="Popup schließen"
+    >
+      &times;
+    </button>
+  </form>
+
+  <p class="kicker text-[0.74rem]">Kostenlose Anfrage</p>
+  <h2 id="lead-dialog-title" class="mt-2 text-[1.7rem] font-bold">
+    Rückruf in kurzer Zeit
+  </h2>
+  <p class="mt-2 text-muted">Hinterlassen Sie Ihre Daten. Wir kontaktieren Sie kurzfristig.</p>
+
+  <form class="relative mt-4 grid gap-3" data-lead-form>
+    <label class="grid gap-1.5">
+      <span class="field-label">Name</span>
+      <input class="field" type="text" name="fullName" autocomplete="name" required />
+    </label>
+    <label class="grid gap-1.5">
+      <span class="field-label">Mobilnummer</span>
+      <input
+        class="field"
+        type="tel"
+        name="phone"
+        autocomplete="tel"
+        inputmode="tel"
+        pattern="\+?[0-9 ]{8,20}"
+        title="Bitte eine gültige Telefonnummer eingeben (nur Ziffern, optional mit +)."
+        required
+      />
+    </label>
+    <label class="grid gap-1.5">
+      <span class="field-label">
+        E-Mail <span class="font-normal opacity-70">(optional)</span>
+      </span>
+      <input class="field" type="email" name="email" autocomplete="email" inputmode="email" />
+    </label>
+    <label class="grid gap-1.5">
+      <span class="field-label">Kommentar</span>
+      <textarea
+        class="field min-h-24 resize-y"
+        name="comment"
+        rows="4"
+        placeholder="Kurze Beschreibung Ihres Auftrags"
+      ></textarea>
+    </label>
+    <Honeypot />
+    <p class="text-xs text-muted">
+      Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer{' '}
+      <a href="/datenschutz/" class="underline">
+        Datenschutzerklärung
+      </a>{' '}
+      zu.
+    </p>
+    <p class="text-sm text-[#ff9b8a] empty:hidden" role="status" data-form-status></p>
+    <button type="submit" class="btn btn-primary min-h-[46px] font-extrabold">
+      Anfrage senden
+    </button>
+  </form>
+</dialog>
+
+<script>
+  import { bindLeadForm } from '@/scripts/forms';
+
+  const dialog = document.querySelector<HTMLDialogElement>('#lead-dialog');
+  const form = dialog?.querySelector<HTMLFormElement>('[data-lead-form]');
+
+  if (dialog && form) {
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element).closest('[data-open-lead]');
+      if (!trigger) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+
+    // Close when clicking the backdrop
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    bindLeadForm({ form, source: 'quick-request', onSuccess: () => dialog.close() });
+  }
+</script>

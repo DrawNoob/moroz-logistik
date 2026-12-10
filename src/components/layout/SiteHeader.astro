@@ -1,0 +1,219 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '@/config/site';
+import { mainNav } from '@/data/navigation';
+import logo from '@/assets/images/logo.webp';
+---
+
+<header
+  class="sticky top-0 z-60 border-b border-line bg-[rgb(20_20_20/0.9)] backdrop-blur-md"
+  data-site-header
+>
+  <div class="wrap flex min-h-[90px] items-center gap-3 lg:gap-6">
+    <a
+      href="/"
+      class="inline-flex shrink-0 overflow-hidden rounded-xl border border-white/12 shadow-[0_6px_14px_rgb(0_0_0/0.35)] transition hover:border-white/25"
+      aria-label={`${site.name} – Startseite`}
+    >
+      <Image
+        src={logo}
+        alt={site.name}
+        width={72}
+        height={72}
+        densities={[1, 2]}
+        class="size-[72px]"
+        loading="eager"
+      />
+    </a>
+
+    <nav class="ml-auto hidden gap-6 lg:flex" aria-label="Hauptnavigation">
+      {mainNav.map((link) => (
+        <a
+          href={link.href}
+          class="link-underline inline-flex min-h-[38px] items-center text-muted transition hover:-translate-y-px hover:text-[#f4f8fc]"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      type="button"
+      class="btn btn-soft hidden min-h-0 py-2.5 text-sm lg:inline-flex"
+      data-open-lead
+    >
+      Schnellanfrage
+    </button>
+    <a
+      href={site.phone.href}
+      class="btn hidden min-h-0 border-line py-2.5 text-sm text-[#e8edf2] hover:border-[rgb(95_198_138/0.8)] hover:shadow-[0_10px_24px_rgb(16_64_42/0.38)] lg:inline-flex"
+    >
+      {site.phone.display}
+    </a>
+
+    <button
+      type="button"
+      class="menu-btn ml-auto size-[50px] rounded-[14px] border border-[#3f3f3f] bg-linear-160 from-[rgb(35_35_35/0.96)] to-[rgb(22_22_22/0.96)] shadow-[0_10px_24px_rgb(0_0_0/0.34)] lg:hidden"
+      aria-label="Navigation öffnen"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+      data-menu-toggle
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div
+    class="drawer-backdrop fixed inset-0 z-[70] bg-black/55 opacity-0 transition-opacity duration-300 lg:hidden"
+    data-menu-backdrop
+    hidden
+  ></div>
+
+  <nav
+    id="mobile-drawer"
+    class="drawer fixed top-0 right-0 z-[75] h-dvh w-[min(88vw,360px)] border-l border-[#414141] bg-linear-170 from-[#1a1a1a] to-[#121212] px-4 pt-[92px] pb-5 lg:hidden"
+    aria-label="Mobile Navigation"
+    data-menu-drawer
+    inert
+  >
+    <button
+      type="button"
+      class="absolute top-[18px] right-3.5 size-[42px] rounded-xl border border-[#444] bg-[#202020] text-3xl leading-none text-[#f1f5fa]"
+      aria-label="Navigation schließen"
+      data-menu-close
+    >
+      &times;
+    </button>
+    {mainNav.map((link) => (
+      <a href={link.href} class="drawer-link">
+        {link.label}
+      </a>
+    ))}
+    <button
+      type="button"
+      class="drawer-link drawer-link--accent mt-4 w-full font-bold"
+      data-open-lead
+    >
+      Schnellanfrage
+    </button>
+    <a href={site.phone.href} class="drawer-link drawer-link--accent mt-4 font-bold">
+      {site.phone.display}
+    </a>
+  </nav>
+</header>
+
+<style>
+  .menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    margin: 5px auto;
+    border-radius: 999px;
+    background: #f0f5fb;
+    transition:
+      transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease;
+  }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-btn[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .drawer {
+    transform: translateX(100%);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .drawer.is-open {
+    transform: translateX(0);
+  }
+  .drawer-backdrop.is-open {
+    opacity: 1;
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    margin-top: 10px;
+    padding: 0 16px;
+    border: 1px solid #393939;
+    border-radius: 14px;
+    background: #1f1f1f;
+    color: #e9edf2;
+    text-align: left;
+    opacity: 0;
+    transform: translateX(18px);
+    transition:
+      transform 0.35s ease,
+      opacity 0.28s ease,
+      border-color 0.2s ease;
+  }
+  .drawer-link:hover {
+    border-color: #62c68c;
+  }
+  .drawer-link--accent {
+    border-color: rgb(104 224 152 / 0.56);
+    background: linear-gradient(120deg, rgb(54 208 132 / 0.22), rgb(154 252 100 / 0.18));
+  }
+  .drawer.is-open .drawer-link {
+    opacity: 1;
+    transform: none;
+  }
+  .drawer.is-open .drawer-link:nth-of-type(1) {
+    transition-delay: 0.08s;
+  }
+  .drawer.is-open .drawer-link:nth-of-type(2) {
+    transition-delay: 0.14s;
+  }
+  .drawer.is-open .drawer-link:nth-of-type(3) {
+    transition-delay: 0.2s;
+  }
+  .drawer.is-open .drawer-link:nth-of-type(4) {
+    transition-delay: 0.26s;
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-menu-drawer]');
+  const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  if (toggle && drawer && backdrop) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.classList.toggle('is-open', open);
+      drawer.inert = !open;
+      backdrop.hidden = !open;
+      requestAnimationFrame(() => backdrop.classList.toggle('is-open', open));
+      document.body.classList.toggle('menu-open', open);
+      if (open) closeBtn?.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
+    closeBtn?.addEventListener('click', () => {
+      setOpen(false);
+      toggle.focus();
+    });
+    backdrop.addEventListener('click', () => setOpen(false));
+    drawer
+      .querySelectorAll('a, [data-open-lead]')
+      .forEach((el) => el.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import CtaBlock from '@/components/ui/CtaBlock.astro';
+import PageCard from '@/components/ui/PageCard.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const services = await getCollection('services');
+  return services.map((entry) => ({ params: { service: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  ogType="article"
+  schema={{
+    service: { name: data.name, description: data.description },
+    breadcrumbs: [
+      { name: 'Startseite', path: '/' },
+      { name: data.name, path: `/${entry.id}/` },
+    ],
+  }}
+>
+  <PageCard>
+    <nav aria-label="Brotkrümelnavigation" class="mb-6 text-sm text-muted">
+      <a href="/" class="hover:text-accent">
+        Startseite
+      </a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">{data.name}</span>
+    </nav>
+
+    <header class="flex flex-col items-center gap-4 text-center md:flex-row md:text-left">
+      <img
+        src={data.icon.src}
+        width="78"
+        height="78"
+        alt={data.iconAlt}
+        class="size-[78px] shrink-0 object-cover"
+      />
+      <h1 class="font-display text-[clamp(2rem,5vw,3.2rem)] leading-tight tracking-[0.03em]">
+        {data.title}:<span class="block">{data.subtitle}</span>
+      </h1>
+    </header>
+
+    <div class="prose-service mx-auto mt-8 max-w-3xl">
+      <Content />
+    </div>
+
+    <CtaBlock />
+  </PageCard>
+</BaseLayout>
+
+<style>
+  .prose-service :global(p) {
+    margin-top: 1.25em;
+    line-height: 1.65;
+    color: #d0d0d0;
+  }
+  .prose-service :global(strong) {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+</style>

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://moroz-logistik.com/sitemap.xml
+
+Sitemap: https://moroz-logistik.com/sitemap-index.xml

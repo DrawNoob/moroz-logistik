@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import About from '@/components/home/About.astro';
+import Gallery from '@/components/home/Gallery.astro';
+import Hero from '@/components/home/Hero.astro';
+import Quote from '@/components/home/Quote.astro';
+import Reviews from '@/components/home/Reviews.astro';
+import Services from '@/components/home/Services.astro';
+import { faq } from '@/data/faq';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/config/site';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  schema={{
+    faq,
+    extra: [
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${site.url}/#services`,
+        name: 'Leistungen',
+        itemListElement: services.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.data.name,
+            url: `${site.url}/${service.id}/`,
+          },
+        })),
+      },
+    ],
+  }}
+>
+  <Hero />
+  <About />
+  <Quote />
+  <Services />
+  <Gallery />
+  <Reviews />
+</BaseLayout>

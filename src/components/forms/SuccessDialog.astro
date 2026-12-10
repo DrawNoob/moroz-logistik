@@ -1,0 +1,22 @@
+---
+import { site } from '@/config/site';
+---
+
+<dialog
+  id="success-dialog"
+  class="dialog w-[min(520px,92vw)] rounded-card border border-line bg-card p-6"
+  aria-labelledby="success-dialog-title"
+>
+  <div class="grid gap-2.5">
+    <h2 id="success-dialog-title" class="text-[1.4rem] font-bold">
+      Danke für Ihre Anfrage
+    </h2>
+    <p class="text-muted">Wir melden uns kurzfristig bei Ihnen zurück.</p>
+    <a href={site.phone.href} class="text-muted hover:text-accent">
+      {site.phone.display}
+    </a>
+    <form method="dialog">
+      <button class="btn btn-primary mt-2.5 min-h-[42px] w-full">OK</button>
+    </form>
+  </div>
+</dialog>

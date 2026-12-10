@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import { fullAddress, site } from '@/config/site';
+import { legalNav, mainNav } from '@/data/navigation';
+import logo from '@/assets/images/logo.webp';
+
+const year = new Date().getFullYear();
+const col =
+  'grid content-start gap-2.5 rounded-[14px] border border-[#2d3135] bg-linear-155 from-[rgb(35_36_39/0.74)] to-[rgb(19_20_22/0.95)] p-4 text-[0.94rem]';
+const colTitle = 'mb-2 text-[0.86rem] tracking-[0.08em] text-[#eef4fb] uppercase';
+const link =
+  'link-underline w-fit text-muted transition hover:translate-x-0.5 hover:text-[#f4f8fc]';
+---
+
+<footer
+  class="border-t border-[rgb(92_219_144/0.26)] pt-11 pb-5"
+  style="background: radial-gradient(circle at 10% 0, rgb(62 146 102 / 0.15), transparent 36%), linear-gradient(180deg, #141516 0%, #0f1011 100%);"
+>
+  <div class="wrap grid gap-5 lg:grid-cols-3">
+    <div class={col}>
+      <a
+        href="/"
+        class="w-fit rounded-xl transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgb(35_135_88/0.28)]"
+        aria-label="Zur Startseite"
+      >
+        <Image
+          src={logo}
+          alt={site.name}
+          width={112}
+          height={112}
+          densities={[1, 2]}
+          class="size-28 rounded-xl border border-white/12 shadow-[0_6px_14px_rgb(0_0_0/0.3)]"
+        />
+      </a>
+      <p class="mt-1 text-[0.92rem] text-[#bcc6d0]">
+        Umzüge, Entrümpelung und Entsorgung in Frankfurt am Main und Umgebung.
+      </p>
+      <button type="button" class="btn btn-soft mt-1 min-h-10 w-fit px-3.5" data-open-lead>
+        Kostenlose Anfrage
+      </button>
+    </div>
+
+    <nav class={col} aria-label="Footer Navigation">
+      <h2 class={colTitle}>Navigation</h2>
+      {mainNav.map((item) => (
+        <a href={item.href} class={link}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class={col}>
+      <h2 class={colTitle}>Kontakt</h2>
+      <a href={site.phone.href} class={link}>
+        {site.phone.display}
+      </a>
+      <a href={`mailto:${site.email}`} class={link}>
+        {site.email}
+      </a>
+      <a href={site.address.mapsUrl} target="_blank" rel="noopener" class={link}>
+        {fullAddress}
+      </a>
+      <div class="mt-2 flex flex-wrap gap-2 text-[0.74rem] text-[#dff3e8]">
+        <span class="rounded-full border border-[#345945] bg-accent/12 px-2.5 py-1.5">
+          24/7 erreichbar
+        </span>
+        <span class="rounded-full border border-[#345945] bg-accent/12 px-2.5 py-1.5">
+          Frankfurt &amp; Umgebung
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap mt-4 flex flex-col gap-3 border-t border-[#2a2d31] pt-3.5 text-[0.86rem] text-[#aeb7c1] sm:flex-row sm:items-center sm:justify-between">
+    <span>
+      &copy; {year} {site.name}
+    </span>
+    <div class="flex flex-wrap gap-3.5">
+      {legalNav.map((item) => (
+        <a href={item.href} class={link}>
+          {item.label}
+        </a>
+      ))}
+      {site.gaMeasurementId && (
+        <button type="button" class={link} data-cookie-settings>
+          Cookie-Einstellungen
+        </button>
+      )}
+    </div>
+  </div>
+</footer>
