@@ -7,36 +7,40 @@ import kindness from '@/assets/images/icons/kindness.webp';
 const cards = [
   {
     icon: movingTruck,
-    title: 'Haushaltsentsorgung',
-    text: 'Wohnung, Keller oder Dachboden: wir räumen schnell und entsorgen alles fachgerecht.',
-  },
-  {
-    icon: ecoFriendly,
-    title: 'Sperrmüll & Mischabfall',
-    text: 'Sichere Abholung und umweltfreundliche Entsorgung von Sperrmüll, Möbeln und Restmaterialien.',
-  },
-  {
-    icon: wallpaper,
-    title: 'Entrümpelung & Nachlass',
-    text: 'Diskret, strukturiert und termintreu: komplette Auflösung mit sauberer Endübergabe.',
+    title: 'Haushaltsauflösung',
+    text: 'Wohnung oder Haus komplett geräumt: sortiert, abgetragen und besenrein übergeben.',
+    href: '/haushaltsaufloesung/',
   },
   {
     icon: kindness,
-    title: 'Gewerbeentsorgung',
-    text: 'Büros, Lager und Ladenflächen: planbare Entsorgung mit minimaler Unterbrechung im Betrieb.',
+    title: 'Nachlass & Entrümpelung',
+    text: 'Diskret und einfühlsam: Nachlass, Keller und Dachboden – Brauchbares geht an soziale Partner.',
+    href: '/haushaltsaufloesung/',
+  },
+  {
+    icon: ecoFriendly,
+    title: 'Sperrmüll & Entsorgung',
+    text: 'Sichere Abholung und umweltgerechte Entsorgung von Sperrmüll, Möbeln und Restmaterialien.',
+    href: '/entsorgung/',
+  },
+  {
+    icon: wallpaper,
+    title: 'Wohnungsrückführung',
+    text: 'Tapeten und Böden entfernen, Wohnung in den Ursprungszustand – bereit für die Übergabe.',
+    href: '/wohnung/',
   },
 ];
 ---
 
 <section class="section" id="services" data-reveal>
   <div class="wrap">
-    <p class="kicker">Entsorgung in Frankfurt</p>
-    <h2 class="heading-display mt-2.5">4 Leistungen mit Fokus auf Entsorgung</h2>
+    <p class="kicker">Haushaltsauflösung in Frankfurt</p>
+    <h2 class="heading-display mt-2.5">Alles aus einer Hand</h2>
 
     <div class="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map((card) => (
         <a
-          href="/entsorgung/"
+          href={card.href}
           class="surface-green block p-[18px] transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_28px_rgb(11_43_28/0.34)]"
         >
           <img

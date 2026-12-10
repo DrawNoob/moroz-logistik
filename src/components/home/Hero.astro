@@ -1,30 +1,37 @@
 ---
-import { getImage } from 'astro:assets';
-import heroBg from '@/assets/images/hero-bg.webp';
-
-const bg = await getImage({ src: heroBg, width: 1920, format: 'webp' });
+import { Image } from 'astro:assets';
+import heroBg from '@/assets/images/gallery/project-3.webp';
 ---
 
-<section class="relative isolate overflow-hidden border-b border-line" data-reveal>
+<section class="relative isolate overflow-hidden border-b border-line">
+  <!-- Real <img> (not a CSS background) so the browser can discover and prioritise it: LCP -->
+  <Image
+    src={heroBg}
+    alt=""
+    widths={[640, 960, heroBg.width]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 size-full animate-slow-zoom object-cover"
+  />
   <div
-    class="absolute inset-0 -z-10 animate-slow-zoom bg-cover bg-center"
-    style={`background-image: linear-gradient(100deg, rgb(16 16 16 / 0.92), rgb(32 32 32 / 0.62)), url('${bg.src}');`}
+    class="absolute inset-0 -z-10 bg-linear-100 from-[rgb(16_16_16/0.92)] to-[rgb(32_32_32/0.62)]"
     aria-hidden="true"
   ></div>
 
   <div class="wrap grid items-center gap-8 py-18 lg:min-h-[78vh] lg:grid-cols-[1.2fr_0.8fr] lg:py-0">
     <div>
-      <p class="kicker">Frankfurt am Main</p>
+      <p class="kicker">Haushaltsauflösung in Frankfurt am Main</p>
       <h1 class="mt-3 font-display text-[clamp(2rem,10vw,3.2rem)] leading-[1.02] tracking-[0.02em] md:text-[clamp(2.6rem,7vw,6rem)] md:leading-[0.95]">
-        Umzug und Entrümpelung. Schnell, sauber, klar.
+        Haushaltsauflösung. Diskret, schnell, besenrein.
       </h1>
       <p class="mt-[18px] max-w-[620px] text-[0.96rem] text-[#cfcfcf] md:text-base">
-        Kein Chaos, keine versteckten Kosten. Sie erhalten ein klares Angebot und ein Team, das
-        wirklich liefert.
+        Wir räumen Wohnungen, Häuser, Keller und Nachlässe komplett – mit klarem Festpreis und ohne
+        versteckte Kosten. Sie übergeben den Schlüssel, wir erledigen den Rest.
       </p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <button type="button" class="btn btn-primary" data-open-lead>
-          Kostenlose Anfrage
+          Anfrage senden
         </button>
         <a class="btn btn-ghost" href="#services">
           Leistungen ansehen
@@ -36,13 +43,15 @@ const bg = await getImage({ src: heroBg, width: 1920, format: 'webp' });
       <p class="kicker text-[0.76rem]">24/7 erreichbar</p>
       <h2 class="mt-2 text-[1.3rem] font-bold">Festpreis nach Besichtigung</h2>
       <ul class="mt-4 space-y-2 text-muted">
-        {['Umzüge privat und gewerblich', 'Entrümpelung und Entsorgung', 'Wohnungsrückführung'].map(
-          (item) => (
-            <li class="relative pl-4 before:absolute before:top-[9px] before:left-0 before:size-[7px] before:rounded-full before:bg-accent">
-              {item}
-            </li>
-          ),
-        )}
+        {[
+          'Haushaltsauflösung und Nachlass',
+          'Entrümpelung und Entsorgung',
+          'Besenreine Wohnungsübergabe',
+        ].map((item) => (
+          <li class="relative pl-4 before:absolute before:top-[9px] before:left-0 before:size-[7px] before:rounded-full before:bg-accent">
+            {item}
+          </li>
+        ))}
       </ul>
     </aside>
   </div>

@@ -11,7 +11,7 @@ order: 6
 
 **Moroz Logistik** engagiert sich aktiv für die Gemeinschaft, indem wir gebrauchte Möbel, Bücher, Schallplatten und vieles mehr an unsere sozialen Partner weitergeben. So helfen wir, bedürftigen Menschen eine Freude zu bereiten und gleichzeitig nachhaltig zu handeln.
 
-Unser Engagement für soziale Verantwortung bedeutet, dass wir über den reinen Umzugs- und Logistikservice hinausgehen. Indem wir gut erhaltene Gegenstände an wohltätige Organisationen weiterleiten, unterstützen wir diejenigen, die es am meisten benötigen. Dies fördert nicht nur den Gemeinschaftssinn, sondern trägt auch zur Reduzierung von Abfall bei.
+Unser Engagement für soziale Verantwortung bedeutet, dass wir bei jeder Haushaltsauflösung über das reine Räumen hinausgehen. Indem wir gut erhaltene Gegenstände an wohltätige Organisationen weiterleiten, unterstützen wir diejenigen, die es am meisten benötigen. Dies fördert nicht nur den Gemeinschaftssinn, sondern trägt auch zur Reduzierung von Abfall bei.
 
 Wir arbeiten eng mit verschiedenen sozialen Partnern zusammen, um sicherzustellen, dass Ihre Spenden an die richtigen Stellen gelangen. Jeder Artikel, den wir weitergeben, wird sorgfältig ausgewählt und geprüft, um sicherzustellen, dass er weiterhin nützlich ist und Freude bereitet.
 

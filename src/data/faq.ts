@@ -6,28 +6,28 @@ export interface FaqItem {
 /** Rendered visibly on every page and as FAQPage structured data on the homepage. */
 export const faq: FaqItem[] = [
   {
-    question: 'Wie schnell ist ein Entsorgungstermin möglich?',
+    question: 'Was kostet eine Haushaltsauflösung?',
     answer:
-      'Oft sind kurzfristige Termine möglich. Nach Ihrer Anfrage melden wir uns schnell zur Terminbestätigung.',
+      'Der Preis hängt von Wohnungsgröße, Menge, Etage und Zugang ab. Nach einer Besichtigung oder anhand von Fotos erhalten Sie einen Festpreis ohne versteckte Kosten.',
   },
   {
-    question: 'Was kostet eine Entsorgung?',
+    question: 'Wie schnell ist ein Termin möglich?',
     answer:
-      'Der Preis hängt von Volumen, Etage, Zugang und Material ab. Sie erhalten vorab ein klares Angebot ohne versteckte Kosten.',
+      'Oft sind kurzfristige Termine möglich – auch am Wochenende. Nach Ihrer Anfrage melden wir uns schnell zur Terminabstimmung.',
   },
   {
-    question: 'Entsorgen Sie auch Keller, Dachboden und Nachlass?',
+    question: 'Übernehmen Sie auch Nachlass, Keller und Dachboden?',
     answer:
-      'Ja. Wir übernehmen komplette Entrümpelungen inkl. Sortierung, Abtransport und fachgerechter Entsorgung.',
+      'Ja. Wir lösen Haushalte komplett auf – inklusive Keller, Dachboden und Garage – und gehen dabei diskret und respektvoll vor.',
   },
   {
-    question: 'Entsorgen Sie auch für Firmen und Gewerbe?',
+    question: 'Was passiert mit Möbeln und Gegenständen?',
     answer:
-      'Ja, wir entsorgen auch Büros, Lager und Gewerbeflächen und planen Termine so, dass Ihr Betrieb weiterlaufen kann.',
+      'Gut erhaltene Dinge geben wir an soziale Partner weiter, der Rest wird sortiert und fachgerecht entsorgt. Am Ende übergeben wir die Räume besenrein.',
   },
   {
     question: 'Arbeiten Sie nur in Frankfurt?',
     answer:
-      'Unser Fokus ist Frankfurt am Main und Umgebung. Für angrenzende Gebiete bieten wir Entsorgung nach Absprache an.',
+      'Unser Fokus ist Frankfurt am Main und Umgebung. Für angrenzende Gebiete sind wir nach Absprache ebenfalls im Einsatz.',
   },
 ];

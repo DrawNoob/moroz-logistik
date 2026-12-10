@@ -11,7 +11,7 @@ order: 7
 
 Hauptsächlich sind wir im Rhein-Main-Gebiet und im Landkreis Offenbach tätig, doch für unsere geschätzten Kunden sind wir bereit, auch weitere Strecken zurückzulegen. Unser Ziel ist es, Ihnen den bestmöglichen Service zu bieten, wo immer Sie uns benötigen.
 
-Unser erfahrenes Team kennt die Region genau und bietet maßgeschneiderte Dienstleistungen an, die auf die spezifischen Bedürfnisse unserer Kunden in Frankfurt und Umgebung abgestimmt sind. Ob Umzüge, Reparaturen oder Entsorgung – wir stehen Ihnen mit Kompetenz und Engagement zur Seite.
+Unser erfahrenes Team kennt die Region genau und bietet maßgeschneiderte Dienstleistungen an, die auf die spezifischen Bedürfnisse unserer Kunden in Frankfurt und Umgebung abgestimmt sind. Ob Haushaltsauflösung, Entrümpelung oder Entsorgung – wir stehen Ihnen mit Kompetenz und Engagement zur Seite.
 
 Wir sind stolz darauf, flexibel und kundenorientiert zu arbeiten. Wenn Ihre Anforderungen über das Rhein-Main-Gebiet hinausgehen, sind wir bereit, für Sie die Extrameile zu gehen. Vertrauen Sie auf unsere Zuverlässigkeit und Professionalität, egal wohin Ihr Weg führt.
 

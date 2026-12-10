@@ -7,13 +7,13 @@ export const site = {
   url: 'https://moroz-logistik.com',
   locale: 'de_DE',
   lang: 'de',
-  defaultTitle: 'Moroz Logistik – Umzüge, Entrümpelung & Entsorgung in Frankfurt',
+  defaultTitle: 'Haushaltsauflösung in Frankfurt – Moroz Logistik',
   defaultDescription:
-    'Moroz Logistik in Frankfurt: Umzüge, Entrümpelung, Entsorgung und Wohnungsrückführung. Schnelle Anfrage und transparente Preise.',
+    'Haushaltsauflösung in Frankfurt am Main: Moroz Logistik räumt Wohnungen, Häuser, Keller und Nachlässe – Festpreis nach Besichtigung, besenreine Übergabe.',
 
   phone: {
-    display: '+49 157 31344930',
-    href: 'tel:+4915731344930',
+    display: '+49 176 700 30 292',
+    href: 'tel:+4917670030292',
   },
   email: 'MorozLogistik@gmail.com',
   address: {

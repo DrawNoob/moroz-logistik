@@ -6,7 +6,7 @@ seoTitle: 'Umzugsservice in Frankfurt | Moroz Logistik'
 description: 'Stressfreie Umzüge in Frankfurt und Umgebung: Planung, Verpackung, Transport und Möbelmontage von Moroz Logistik.'
 icon: ../../assets/images/icons/moving-truck.webp
 iconAlt: 'Umzugsservice Symbol'
-order: 1
+order: 8
 ---
 
 **Moroz Logistik** organisiert Ihren Umzug effizient und zuverlässig, von der detaillierten Planung bis hin zum sicheren Transport und der fachgerechten Möbelmontage. Unser erfahrenes Team sorgt dafür, dass jeder Schritt Ihres Umzugs reibungslos abläuft.
