@@ -1,9 +1,20 @@
 ---
-import PageCard from '@/components/ui/PageCard.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
 import { site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const mail = `mailto:${site.email}`;
+
+const toc = [
+  { id: 'abschnitt-1', n: 1, title: 'Verantwortliche Stelle' },
+  { id: 'abschnitt-2', n: 2, title: 'Datenerfassung auf unserer Website' },
+  { id: 'abschnitt-3', n: 3, title: 'Rechtsgrundlage der Verarbeitung' },
+  { id: 'abschnitt-4', n: 4, title: 'Speicherdauer' },
+  { id: 'abschnitt-5', n: 5, title: 'Weitergabe an Dritte' },
+  { id: 'abschnitt-6', n: 6, title: 'Cookies und Tracking' },
+  { id: 'abschnitt-7', n: 7, title: 'Deine Rechte' },
+  { id: 'abschnitt-8', n: 8, title: 'Änderung der Datenschutzerklärung' },
+];
 ---
 
 <BaseLayout
@@ -17,14 +28,33 @@ const mail = `mailto:${site.email}`;
     ],
   }}
 >
-  <PageCard class="max-w-4xl">
-    <h1 class="text-center font-display text-[clamp(1.4rem,3.4vw,2.3rem)] tracking-[0.02em]">
-      Datenschutzerklärung
-    </h1>
+  <PageHeader
+    kicker="Rechtliches"
+    title="Datenschutzerklärung"
+    crumb="Datenschutz"
+    text="Wie wir mit Ihren Daten umgehen – kurz und verständlich."
+  />
 
-    <div class="legal mx-auto mt-6 max-w-[800px] text-lg leading-[1.7] text-[#e4e7eb]">
-      <section>
-        <h2>1. Verantwortliche Stelle</h2>
+  <div class="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+    <nav class="toc surface p-6 max-lg:hidden" aria-label="Inhalt">
+      <p class="field-label">Inhalt</p>
+      <ol class="mt-3 grid">
+        {toc.map((item) => (
+          <li>
+            <a href={`#${item.id}`}>
+              <span class="text-steel">{String(item.n).padStart(2, '0')}</span>
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="legal" data-reveal>
+      <section id="abschnitt-1">
+        <h2>
+          <span class="num">1</span>Verantwortliche Stelle
+        </h2>
         <p>
           Verantwortlich für die Datenverarbeitung im Sinne der DSGVO ist:
           <br />
@@ -38,8 +68,10 @@ const mail = `mailto:${site.email}`;
         </p>
       </section>
 
-      <section>
-        <h2>2. Datenerfassung auf unserer Website</h2>
+      <section id="abschnitt-2">
+        <h2>
+          <span class="num">2</span>Datenerfassung auf unserer Website
+        </h2>
         <ul>
           <li>
             Kontaktformular: Wenn du das Kontaktformular nutzt, speichern wir deinen Namen,
@@ -52,8 +84,10 @@ const mail = `mailto:${site.email}`;
         </ul>
       </section>
 
-      <section>
-        <h2>3. Rechtsgrundlage der Verarbeitung</h2>
+      <section id="abschnitt-3">
+        <h2>
+          <span class="num">3</span>Rechtsgrundlage der Verarbeitung
+        </h2>
         <p>
           Deine Daten verarbeiten wir auf Grundlage deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)
           oder bei berechtigtem Interesse zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. f
@@ -61,21 +95,27 @@ const mail = `mailto:${site.email}`;
         </p>
       </section>
 
-      <section>
-        <h2>4. Speicherdauer</h2>
+      <section id="abschnitt-4">
+        <h2>
+          <span class="num">4</span>Speicherdauer
+        </h2>
         <p>
           Deine Daten speichern wir so lange, wie es für die Bearbeitung deiner Anfrage nötig ist
           oder gesetzlich vorgegeben.
         </p>
       </section>
 
-      <section>
-        <h2>5. Weitergabe an Dritte</h2>
+      <section id="abschnitt-5">
+        <h2>
+          <span class="num">5</span>Weitergabe an Dritte
+        </h2>
         <p>Deine Daten geben wir nicht ohne deine ausdrückliche Zustimmung weiter.</p>
       </section>
 
-      <section>
-        <h2>6. Cookies und Tracking</h2>
+      <section id="abschnitt-6">
+        <h2>
+          <span class="num">6</span>Cookies und Tracking
+        </h2>
         <!-- TODO(legal): text below is outdated – the site uses Google Analytics after consent. -->
         <ul>
           <li>Derzeit setzen wir keine Cookies oder Web-Analyse-Tools ein.</li>
@@ -90,8 +130,10 @@ const mail = `mailto:${site.email}`;
         </ul>
       </section>
 
-      <section>
-        <h2>7. Deine Rechte</h2>
+      <section id="abschnitt-7">
+        <h2>
+          <span class="num">7</span>Deine Rechte
+        </h2>
         <p>Du hast jederzeit das Recht auf:</p>
         <ul>
           <li>Auskunft über gespeicherte Daten (Art. 15 DSGVO)</li>
@@ -107,32 +149,99 @@ const mail = `mailto:${site.email}`;
         </p>
       </section>
 
-      <section>
-        <h2>8. Änderung der Datenschutzerklärung</h2>
+      <section id="abschnitt-8">
+        <h2>
+          <span class="num">8</span>Änderung der Datenschutzerklärung
+        </h2>
         <p>
           Wir behalten uns vor, diese Datenschutzerklärung anzupassen, sobald sich unsere
           Datenschutzverfahren ändern.
         </p>
       </section>
     </div>
-  </PageCard>
+  </div>
 </BaseLayout>
 
 <style>
-  .legal section + section {
-    margin-top: 1.5rem;
+  .toc {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+  .toc a {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    transition: color 0.25s;
+  }
+  .toc li:last-child a {
+    border-bottom: 0;
+  }
+  .toc a:hover {
+    color: #ffffff;
+  }
+
+  .legal {
+    display: grid;
+    gap: 14px;
+    max-width: 820px;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: #b9c1cb;
+  }
+  .legal section {
+    scroll-margin-top: 110px;
+    padding: 24px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+    background: linear-gradient(150deg, rgb(30 35 43 / 0.55), rgb(14 16 21 / 0.8));
   }
   .legal h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 1.15rem;
     font-weight: 700;
+    color: var(--color-text);
+  }
+  .legal .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 34px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(145deg, #ffffff, #aab3be 55%, #808a96);
+    color: #0b0d11;
+    font-size: 0.85rem;
+  }
+  .legal strong {
+    color: var(--color-text);
   }
   .legal ul {
-    list-style: disc;
-    padding-left: 1.25rem;
+    display: grid;
+    gap: 6px;
+    margin-top: 6px;
+    padding-left: 1.2rem;
+    list-style: square;
+  }
+  .legal ul li::marker {
+    color: var(--color-steel);
+  }
+  .legal p + ul,
+  .legal ul + p {
+    margin-top: 10px;
   }
   .legal a {
+    color: var(--color-text);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .legal a:hover {
-    color: var(--color-accent);
+    color: #ffffff;
   }
 </style>

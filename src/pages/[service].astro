@@ -1,9 +1,10 @@
 ---
-import HexIcon from '@/components/ui/HexIcon.astro';
-import type { GetStaticPaths } from 'astro';
+import type { GetStaticPaths, ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
-import CtaBlock from '@/components/ui/CtaBlock.astro';
-import PageCard from '@/components/ui/PageCard.astro';
+import CtaPanel from '@/components/ui/CtaPanel.astro';
+import HexIcon from '@/components/ui/HexIcon.astro';
+import { site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export const getStaticPaths = (async () => {
@@ -14,6 +15,32 @@ export const getStaticPaths = (async () => {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
+
+// other services for the sidebar
+const others = (await getCollection('services'))
+  .filter((service) => service.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// a real project photo as the page's header background
+const photos = import.meta.glob<{ default: ImageMetadata }>('@/assets/images/gallery/*.webp', {
+  eager: true,
+});
+const photoFor: Record<string, string> = {
+  haushaltsaufloesung: 'project-3',
+  entsorgung: 'project-2',
+  wohnung: 'project-1',
+  reparatur: 'project-6',
+  wochenende: 'project-4',
+  sozialen: 'project-5',
+  frankfurt: 'project-8',
+  umzuge: 'project-4',
+};
+const photo =
+  Object.entries(photos).find(([path]) =>
+    path.endsWith(`/${photoFor[entry.id] ?? 'project-3'}.webp`),
+  )?.[1].default ?? Object.values(photos)[0]?.default;
+
+const facts = ['Festpreis nach Besichtigung', 'Besenreine Übergabe', 'Frankfurt & Rhein-Main'];
 ---
 
 <BaseLayout
@@ -28,41 +55,293 @@ const { data } = entry;
     ],
   }}
 >
-  <PageCard>
-    <nav aria-label="Brotkrümelnavigation" class="mb-6 text-sm text-muted">
-      <a href="/" class="hover:text-accent">
-        Startseite
-      </a>
-      <span aria-hidden="true"> / </span>
-      <span aria-current="page">{data.name}</span>
-    </nav>
-
-    <header class="flex flex-col items-center gap-4 text-center md:flex-row md:text-left">
-      <HexIcon name={data.icon} size={72} />
-      <h1 class="font-display text-[clamp(1.4rem,3.4vw,2.3rem)] leading-tight tracking-[0.02em]">
-        {data.title}
-        <span class="mt-2 block font-sans text-[clamp(1rem,1.8vw,1.25rem)] font-medium tracking-normal text-silver-2 normal-case">
-          {data.subtitle}
+  <!-- header with a project photo -->
+  <section class="head">
+    {photo && (
+      <Image
+        src={photo}
+        alt=""
+        widths={[800, 1280]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="head-bg"
+      />
+    )}
+    <div class="wrap relative py-14 md:py-20">
+      <nav aria-label="Brotkrümelnavigation" class="crumbs">
+        <a href="/" class="link-silver">
+          Startseite
+        </a>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <a href="/#services" class="link-silver">
+          Leistungen
+        </a>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span aria-current="page" class="text-text">
+          {data.name}
         </span>
-      </h1>
-    </header>
+      </nav>
 
-    <div class="prose-service mx-auto mt-8 max-w-3xl">
-      <Content />
+      <div class="mt-8 flex items-start gap-5 md:gap-7">
+        <HexIcon name={data.icon} size={64} class="max-sm:hidden" />
+        <div>
+          <h1 class="heading-display text-[clamp(1.7rem,4.2vw,3rem)]">{data.title}</h1>
+          <p class="mt-3 text-[clamp(1.05rem,1.8vw,1.3rem)] font-medium text-silver-2">
+            {data.subtitle}
+          </p>
+        </div>
+      </div>
+
+      <ul class="mt-7 flex flex-wrap gap-2">
+        {facts.map((fact) => (
+          <li class="chip">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              aria-hidden="true"
+            >
+              <path d="M5 12.5 10 17 19 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {fact}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <button type="button" class="btn btn-primary px-7" data-open-lead>
+          Anfrage stellen
+        </button>
+        <a href={site.phone.href} class="btn btn-steel px-6">
+          {site.phone.display}
+        </a>
+      </div>
     </div>
+  </section>
 
-    <CtaBlock />
-  </PageCard>
+  <!-- content + sidebar -->
+  <div class="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+    <article class="prose-service" data-reveal>
+      <Content />
+    </article>
+
+    <aside class="grid content-start gap-4 lg:sticky lg:top-28 lg:self-start" data-reveal>
+      <div class="surface p-6">
+        <p class="field-label">Direkter Kontakt</p>
+        <a href={site.phone.href} class="side-link mt-4">
+          <HexIcon name="phone" size={36} />
+          <span class="grid">
+            <span class="text-xs text-muted">Telefon · 24/7</span>
+            <span class="font-bold text-text">{site.phone.display}</span>
+          </span>
+        </a>
+        <a href={`mailto:${site.email}`} class="side-link mt-3">
+          <HexIcon name="mail" size={36} />
+          <span class="grid min-w-0">
+            <span class="text-xs text-muted">E-Mail</span>
+            <span class="truncate font-bold text-text">{site.email}</span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-primary mt-5 w-full" data-open-lead>
+          Schnellanfrage
+        </button>
+      </div>
+
+      <nav class="surface p-6" aria-label="Weitere Leistungen">
+        <p class="field-label">Weitere Leistungen</p>
+        <ul class="mt-3 grid">
+          {others.map((service) => (
+            <li>
+              <a href={`/${service.id}/`} class="other">
+                <span>{service.data.name}</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <section class="wrap pb-20">
+    <CtaPanel />
+  </section>
 </BaseLayout>
 
 <style>
+  /* ---------- header ---------- */
+  .head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .head :global(.head-bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.6) brightness(0.55);
+  }
+  .head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(11 13 17 / 0.97) 0%,
+        rgb(11 13 17 / 0.85) 45%,
+        rgb(11 13 17 / 0.45) 100%
+      ),
+      linear-gradient(0deg, rgb(11 13 17 / 0.9), transparent 40%);
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .crumbs svg {
+    width: 12px;
+    height: 12px;
+    color: var(--color-steel);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(233 237 242 / 0.18);
+    background: rgb(11 13 17 / 0.5);
+    backdrop-filter: blur(6px);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .chip svg {
+    width: 14px;
+    height: 14px;
+    color: var(--color-silver-2);
+  }
+
+  /* ---------- article ---------- */
+  .prose-service {
+    max-width: 720px;
+  }
   .prose-service :global(p) {
-    margin-top: 1.25em;
-    line-height: 1.65;
-    color: #c5ccd5;
+    margin-top: 1.3em;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #b9c1cb;
+  }
+  /* first paragraph as a lead */
+  .prose-service :global(p:first-child) {
+    margin-top: 0;
+    padding-bottom: 1.3em;
+    border-bottom: 1px solid var(--color-line);
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    line-height: 1.6;
+    color: var(--color-text);
   }
   .prose-service :global(strong) {
-    color: var(--color-accent);
+    color: #ffffff;
     font-weight: 700;
+  }
+  .prose-service :global(h2),
+  .prose-service :global(h3) {
+    margin-top: 1.8em;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--color-text);
+  }
+  .prose-service :global(ul) {
+    margin-top: 1em;
+    display: grid;
+    gap: 0.5em;
+    padding-left: 1.2em;
+    list-style: square;
+    color: #b9c1cb;
+  }
+  .prose-service :global(a) {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- sidebar ---------- */
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px;
+    margin-inline: -6px;
+    border-radius: 12px;
+    transition: background 0.25s;
+  }
+  .side-link:hover {
+    background: rgb(255 255 255 / 0.04);
+  }
+  .other {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-muted);
+    transition:
+      color 0.25s,
+      padding 0.25s;
+  }
+  li:last-child .other {
+    border-bottom: 0;
+  }
+  .other svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    transition: transform 0.25s;
+  }
+  .other:hover {
+    color: #ffffff;
+    padding-left: 4px;
+  }
+  .other:hover svg {
+    transform: translateX(3px);
   }
 </style>

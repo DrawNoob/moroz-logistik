@@ -1,4 +1,8 @@
 ---
+/**
+ * Gallery: a drag-to-compare "Vorher / Nachher" slider (the same attic before and after),
+ * a bento grid of the other project photos with captions, and a lightbox with all photos.
+ */
 import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 
@@ -7,46 +11,138 @@ const modules = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-const images = await Promise.all(
+const all = await Promise.all(
   Object.entries(modules)
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-    .map(async ([, mod], index) => ({
+    .map(async ([path, mod]) => ({
+      name:
+        path
+          .split('/')
+          .pop()
+          ?.replace(/\.\w+$/, '') ?? '',
       src: mod.default,
       full: (await getImage({ src: mod.default, width: 1600 })).src,
-      alt: `Projekt ${index + 1} – Moroz Logistik`,
     })),
 );
+const byName = (name: string) => all.findIndex((image) => image.name === name);
+
+// the same attic, before and after
+const before = all[byName('project-7')];
+const after = all[byName('project-8')];
+
+/** Bento tiles: `wide` tiles sit right of the slider on desktop */
+const tiles = [
+  { name: 'project-3', title: 'Haushaltsauflösung', wide: true },
+  { name: 'project-1', title: 'Besenrein übergeben', wide: true },
+  { name: 'project-2', title: 'Entrümpelung' },
+  { name: 'project-4', title: 'Abtransport' },
+  { name: 'project-5', title: 'Sperrmüll & Möbel' },
+  { name: 'project-6', title: 'Wohnungsräumung' },
+]
+  .map((tile) => ({ ...tile, index: byName(tile.name) }))
+  .filter((tile) => tile.index >= 0);
+
+const lightbox = all.map((image, index) => ({
+  full: image.full,
+  alt: `Projekt ${index + 1} – Moroz Logistik`,
+}));
 ---
 
 <section class="section" id="gallery" data-reveal>
   <div class="wrap">
-    <p class="kicker">Vorher / Nachher</p>
-    <h2 class="heading-display mt-2.5">Einblicke in reale Projekte</h2>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <div>
+        <p class="kicker">Vorher / Nachher</p>
+        <h2 class="heading-display mt-2.5">Einblicke in reale Projekte</h2>
+      </div>
+      <p class="max-w-[420px] text-sm leading-relaxed text-muted">
+        Echte Aufträge aus Frankfurt und Umgebung. Ziehen Sie den Regler und sehen Sie den
+        Unterschied – vom vollen Dachboden zur besenreinen Übergabe.
+      </p>
+    </div>
 
-    <ul class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4" data-gallery>
-      {images.map((image, index) => (
-        <li>
+    <div class="bento mt-8" data-gallery data-images={JSON.stringify(lightbox)}>
+      {before && after && (
+        <div class="compare" data-compare>
+          <Image
+            src={after.src}
+            alt="Nachher: leerer, besenreiner Dachboden"
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 1024px) 680px, 100vw"
+            class="compare-img"
+            draggable="false"
+          />
+          <div class="compare-before">
+            <Image
+              src={before.src}
+              alt="Vorher: vollgestellter Dachboden"
+              widths={[600, 900, 1200]}
+              sizes="(min-width: 1024px) 680px, 100vw"
+              class="compare-img"
+              draggable="false"
+            />
+          </div>
+          <span class="chip left-4">Vorher</span>
+          <span class="chip right-4">Nachher</span>
+          <div class="handle" aria-hidden="true">
+            <span class="knob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path
+                  d="m9 6-6 6 6 6M15 6l6 6-6 6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="sr-only"
+            aria-label="Vorher / Nachher vergleichen"
+            data-compare-range
+          />
+        </div>
+      )}
+
+      {tiles.map((tile, n) => {
+        const image = all[tile.index];
+        return image ? (
           <a
             href={image.full}
-            class="block cursor-zoom-in overflow-hidden rounded-xl border border-line"
-            data-index={index}
-            aria-label={`${image.alt} vergrößern`}
+            class:list={['tile', tile.wide && 'tile-wide']}
+            data-index={tile.index}
+            aria-label={`${tile.title} – Bild vergrößern`}
           >
             <Image
               src={image.src}
-              alt={image.alt}
-              widths={[300, 600]}
-              sizes="(min-width: 1024px) 290px, (min-width: 640px) 31vw, 46vw"
-              class="aspect-square w-full object-cover transition duration-200 hover:scale-[1.03]"
+              alt={`${tile.title} – Projekt von Moroz Logistik`}
+              widths={[400, 700]}
+              sizes={
+                tile.wide
+                  ? '(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw'
+                  : '(min-width: 1024px) 290px, 50vw'
+              }
             />
+            <span class="zoom" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="caption">
+              <span class="num">{String(n + 1).padStart(2, '0')}</span>
+              <span class="title">{tile.title}</span>
+            </span>
           </a>
-        </li>
-      ))}
-    </ul>
+        ) : null;
+      })}
+    </div>
   </div>
 
   <dialog
-    class="dialog h-dvh w-screen bg-[rgb(8_8_8/0.93)] backdrop-blur-sm"
+    class="dialog h-dvh w-screen bg-[rgb(8_10_13/0.94)] backdrop-blur-sm"
     aria-label="Bildergalerie"
     data-lightbox
   >
@@ -55,16 +151,16 @@ const images = await Promise.all(
       data-lightbox-stage
     >
       <img
-        src={images[0]?.full}
+        src={lightbox[0]?.full}
         alt=""
-        class="max-h-[56vh] w-auto max-w-[92vw] rounded-[14px] border border-[#474747] object-contain shadow-[0_14px_32px_rgb(0_0_0/0.45)] md:max-h-[66vh] md:max-w-[min(82vw,980px)]"
+        class="max-h-[56vh] w-auto max-w-[92vw] rounded-[14px] border border-white/10 object-contain shadow-[0_14px_32px_rgb(0_0_0/0.45)] md:max-h-[66vh] md:max-w-[min(82vw,980px)]"
         data-lightbox-image
       />
       <div class="flex w-[92vw] justify-center gap-2 overflow-x-auto p-1 md:w-[min(88vw,1040px)]">
-        {images.map((image, index) => (
+        {all.map((image, index) => (
           <button
             type="button"
-            class="thumb shrink-0 overflow-hidden rounded-lg border border-[#4a4a4a] opacity-75 transition hover:opacity-100"
+            class="thumb shrink-0 overflow-hidden rounded-lg border border-white/15 opacity-60 transition hover:opacity-100"
             data-thumb={index}
             aria-label={`Bild ${index + 1} anzeigen`}
           >
@@ -75,7 +171,7 @@ const images = await Promise.all(
     </div>
     <button
       type="button"
-      class="lightbox-btn top-2.5 right-2.5 text-[34px] md:top-6 md:right-6"
+      class="lightbox-btn top-2.5 right-2.5 text-[30px] md:top-6 md:right-6"
       aria-label="Galerie schließen"
       data-lightbox-close
     >
@@ -103,37 +199,344 @@ const images = await Promise.all(
 <style>
   @reference '../../styles/global.css';
 
+  /* ---------- bento grid ---------- */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 280px 280px auto;
+      gap: 14px;
+    }
+  }
+
+  /* ---------- before / after ---------- */
+  .compare {
+    --x: 50%;
+    position: relative;
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgb(233 237 242 / 0.14);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  @media (min-width: 640px) {
+    .compare {
+      aspect-ratio: 16 / 11;
+    }
+  }
+  @media (min-width: 1024px) {
+    .compare {
+      grid-column: span 7;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+  }
+  .compare :global(.compare-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    pointer-events: none;
+  }
+  .compare-before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--x)) 0 0);
+  }
+  .compare-before :global(.compare-img) {
+    filter: saturate(0.75) brightness(0.92);
+  }
+  .chip {
+    position: absolute;
+    top: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgb(233 237 242 / 0.22);
+    background: rgb(11 13 17 / 0.62);
+    backdrop-filter: blur(6px);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e9edf2;
+    pointer-events: none;
+  }
+  .handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent, #ffffff 18%, #aab3be 82%, transparent);
+    box-shadow: 0 0 18px rgb(233 237 242 / 0.45);
+    pointer-events: none;
+  }
+  .knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    color: #0b0d11;
+    background: linear-gradient(145deg, #ffffff, #cfd5dc 55%, #8f98a3);
+    box-shadow:
+      0 10px 24px rgb(0 0 0 / 0.5),
+      inset 0 1px 0 rgb(255 255 255 / 0.9);
+    transition: transform 0.2s;
+  }
+  .knob svg {
+    width: 22px;
+    height: 22px;
+  }
+  .compare:hover .knob,
+  .compare.is-dragging .knob {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  .compare:has(input:focus-visible) .knob {
+    outline: 2px solid #e9edf2;
+    outline-offset: 4px;
+  }
+
+  /* ---------- tiles ---------- */
+  .tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgb(233 237 242 / 0.1);
+    cursor: zoom-in;
+    isolation: isolate;
+  }
+  .tile-wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  @media (min-width: 640px) {
+    .tile-wide {
+      grid-column: span 1;
+      aspect-ratio: 4 / 5;
+    }
+  }
+  @media (min-width: 1024px) {
+    .tile {
+      grid-column: span 3;
+    }
+    .tile-wide {
+      grid-column: span 5;
+      aspect-ratio: auto;
+    }
+  }
+  .tile :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7) brightness(0.85);
+    transition:
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.5s;
+  }
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 45%, rgb(8 10 13 / 0.88));
+    transition: opacity 0.4s;
+  }
+  .tile::before {
+    /* silver rim on hover */
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(233 237 242 / 0);
+    transition: box-shadow 0.4s;
+    pointer-events: none;
+  }
+  .tile:hover :global(img),
+  .tile:focus-visible :global(img) {
+    transform: scale(1.06);
+    filter: none;
+  }
+  .tile:hover::before,
+  .tile:focus-visible::before {
+    box-shadow: inset 0 0 0 1px rgb(233 237 242 / 0.45);
+  }
+  .caption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    transition: transform 0.4s;
+  }
+  .tile:hover .caption {
+    transform: translateY(-4px);
+  }
+  .num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #808a96;
+  }
+  .title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e9edf2;
+  }
+  .zoom {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgb(233 237 242 / 0.25);
+    background: rgb(11 13 17 / 0.55);
+    backdrop-filter: blur(6px);
+    color: #e9edf2;
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+  }
+  .zoom svg {
+    width: 15px;
+    height: 15px;
+  }
+  .tile:hover .zoom,
+  .tile:focus-visible .zoom {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- lightbox ---------- */
   .lightbox-btn {
-    @apply absolute inline-flex size-[42px] items-center justify-center rounded-full border border-[#494949] bg-[rgb(28_28_28/0.9)] text-2xl leading-none text-[#eff6ff] md:size-12;
+    @apply absolute inline-flex size-[42px] items-center justify-center rounded-full border border-white/15 bg-[rgb(20_23_28/0.9)] text-2xl leading-none text-[#e9edf2] md:size-12;
   }
   .thumb[aria-current='true'] {
     @apply border-accent opacity-100;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile :global(img),
+    .caption,
+    .knob {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
+  /* ---------- before / after slider ---------- */
+  const compare = document.querySelector<HTMLElement>('[data-compare]');
+  const range = compare?.querySelector<HTMLInputElement>('[data-compare-range]');
+
+  if (compare && range) {
+    let touched = false;
+    const set = (percent: number) => {
+      const value = Math.min(100, Math.max(0, percent));
+      compare.style.setProperty('--x', `${value}%`);
+      range.value = String(Math.round(value));
+    };
+    const fromPointer = (event: PointerEvent) => {
+      const rect = compare.getBoundingClientRect();
+      set(((event.clientX - rect.left) / rect.width) * 100);
+    };
+
+    compare.addEventListener('pointerdown', (event) => {
+      touched = true;
+      compare.setPointerCapture(event.pointerId);
+      compare.classList.add('is-dragging');
+      fromPointer(event);
+    });
+    compare.addEventListener('pointermove', (event) => {
+      if (compare.classList.contains('is-dragging')) fromPointer(event);
+    });
+    const stop = () => compare.classList.remove('is-dragging');
+    compare.addEventListener('pointerup', stop);
+    compare.addEventListener('pointercancel', stop);
+    range.addEventListener('input', () => {
+      touched = true;
+      set(Number(range.value));
+    });
+
+    // one gentle sweep when it first comes into view, as a hint that it can be dragged
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          const keys = [50, 28, 72, 50];
+          const STEP = 650;
+          const start = performance.now() + 300;
+          const tick = (now: number) => {
+            if (touched) return;
+            const t = Math.max(0, now - start) / STEP;
+            const i = Math.min(keys.length - 2, Math.floor(t));
+            const local = Math.min(1, t - i);
+            const ease = local < 0.5 ? 2 * local * local : 1 - (-2 * local + 2) ** 2 / 2;
+            set(keys[i]! + (keys[i + 1]! - keys[i]!) * ease);
+            if (t < keys.length - 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        },
+        { threshold: 0.5 },
+      );
+      observer.observe(compare);
+    }
+  }
+
+  /* ---------- lightbox ---------- */
   const gallery = document.querySelector<HTMLElement>('[data-gallery]');
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
   const image = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
 
   if (gallery && dialog && image) {
-    const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('a[data-index]'));
+    const images = JSON.parse(gallery.dataset.images ?? '[]') as { full: string; alt: string }[];
     const thumbs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-thumb]'));
     let active = 0;
 
     const show = (index: number) => {
-      active = (index + links.length) % links.length;
-      const link = links[active]!;
-      image.src = link.href;
-      image.alt = link.querySelector('img')?.alt ?? '';
+      if (!images.length) return;
+      active = (index + images.length) % images.length;
+      const current = images[active]!;
+      image.src = current.full;
+      image.alt = current.alt;
       thumbs.forEach((thumb, i) => thumb.setAttribute('aria-current', String(i === active)));
       thumbs[active]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     };
 
-    links.forEach((link, index) =>
+    gallery.querySelectorAll<HTMLAnchorElement>('a[data-index]').forEach((link) =>
       link.addEventListener('click', (event) => {
         event.preventDefault();
-        show(index);
+        show(Number(link.dataset.index));
         dialog.showModal();
       }),
     );

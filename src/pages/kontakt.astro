@@ -1,24 +1,51 @@
 ---
 import { Image } from 'astro:assets';
-import CtaBlock from '@/components/ui/CtaBlock.astro';
-import PageCard from '@/components/ui/PageCard.astro';
-import { site } from '@/config/site';
+import CtaPanel from '@/components/ui/CtaPanel.astro';
+import HexIcon from '@/components/ui/HexIcon.astro';
+import { fullAddress, site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { IconName } from '@/lib/icons';
 import oleksandr from '@/assets/images/team/oleksandr-moroz.webp';
 import tetiana from '@/assets/images/team/tetiana-buhera.webp';
 
 const team = [
   {
-    role: 'Gründer des Unternehmens',
+    role: 'Gründer',
     name: 'Oleksandr Moroz',
     photo: oleksandr,
+    position: 'center 30%',
     text: 'Oleksandr ist Gründer und Geschäftsführer des Transportunternehmens. Er kommt aus der Ukraine und hat das Unternehmen selbst gegründet. Durch seine harte Arbeit und sein Engagement gelang es ihm, das Unternehmen zu einem erfolgreichen und zuverlässigen Dienstleister für Haushaltsauflösungen zu machen.',
   },
   {
     role: 'Geschäftsführerin',
     name: 'Tetiana Buhera',
     photo: tetiana,
+    position: 'center 20%',
     text: 'Die Geschäftsführerin Tetiana leitet das Unternehmen, ist verantwortlich für strategische Entscheidungen und die Teamkoordination und nimmt Bestellungen entgegen.',
+  },
+];
+
+const contacts: { icon: IconName; label: string; value: string; hint: string; href: string }[] = [
+  {
+    icon: 'phone',
+    label: 'Telefon',
+    value: site.phone.display,
+    hint: '24/7 erreichbar',
+    href: site.phone.href,
+  },
+  {
+    icon: 'mail',
+    label: 'E-Mail',
+    value: site.email,
+    hint: 'Gern auch mit Fotos',
+    href: `mailto:${site.email}`,
+  },
+  {
+    icon: 'pin',
+    label: 'Adresse',
+    value: fullAddress,
+    hint: 'Einsatz in Frankfurt & Rhein-Main',
+    href: site.address.mapsUrl,
   },
 ];
 
@@ -46,53 +73,204 @@ const description =
     ],
   }}
 >
-  <PageCard>
-    <h1 class="text-center font-display text-[clamp(1.4rem,3.4vw,2.3rem)] tracking-[0.02em]">
-      Moroz Logistik Team
+  <!-- intro + contact cards -->
+  <section class="wrap pt-14 md:pt-20" data-reveal>
+    <p class="kicker">Kontakt</p>
+    <h1 class="heading-display mt-2.5 max-w-[760px] text-[clamp(1.7rem,4vw,2.9rem)]">
+      Ihr Team für <span class="text-metal">Haushaltsauflösung</span> in Frankfurt
     </h1>
+    <p class="mt-4 max-w-[620px] leading-relaxed text-muted">
+      Rufen Sie uns an, schreiben Sie uns oder senden Sie direkt eine Anfrage – wir melden uns
+      schnell und besprechen Ihr Projekt persönlich.
+    </p>
 
-    <div class="mt-6 grid gap-4">
-      {team.map((member, index) => (
-        <article
-          class:list={[
-            'surface-green flex flex-col items-center gap-5 rounded-[14px] p-4 md:flex-row md:items-stretch',
-            index % 2 === 1 && 'md:flex-row-reverse',
-          ]}
+    <div class="mt-9 grid gap-3 md:grid-cols-3">
+      {contacts.map((contact) => (
+        <a
+          href={contact.href}
+          class="contact surface"
+          {...(contact.icon === 'pin' ? { target: '_blank', rel: 'noopener' } : {})}
         >
-          <Image
-            src={member.photo}
-            alt={`Foto von ${member.name}`}
-            widths={[260, 520]}
-            sizes="260px"
-            class="w-[min(260px,100%)] rounded-xl border border-line object-cover"
-          />
-          <div class="flex flex-1 flex-col justify-around gap-4 text-center">
-            <h2 class="text-lg text-[#e4e7eb] md:text-2xl">{member.role}</h2>
-            <p class="text-4xl font-bold md:text-5xl">{member.name}</p>
-            <p class="leading-relaxed text-[#d0d0d0] md:text-lg">{member.text}</p>
-            <dl class="grid gap-2 text-lg">
-              <div class="flex flex-col justify-center gap-x-4 sm:flex-row">
-                <dt class="font-bold">Telefon:</dt>
-                <dd>
-                  <a href={site.phone.href} class="hover:text-accent">
-                    {site.phone.display}
-                  </a>
-                </dd>
-              </div>
-              <div class="flex flex-col justify-center gap-x-4 sm:flex-row">
-                <dt class="font-bold">E-Mail:</dt>
-                <dd>
-                  <a href={`mailto:${site.email}`} class="break-all hover:text-accent">
-                    {site.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
+          <HexIcon name={contact.icon} size={46} />
+          <span class="grid min-w-0 gap-1">
+            <span class="field-label">{contact.label}</span>
+            <span class="text-lg font-bold break-words text-text">{contact.value}</span>
+            <span class="text-sm text-muted">{contact.hint}</span>
+          </span>
+          <svg
+            class="arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- team -->
+  <section class="wrap py-16 md:py-24" data-reveal>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+      <div>
+        <p class="kicker">Team</p>
+        <h2 class="heading-display mt-2.5">Die Menschen hinter Moroz Logistik</h2>
+      </div>
+      <p class="max-w-[380px] text-sm leading-relaxed text-muted">
+        Bei uns sprechen Sie immer direkt mit den Verantwortlichen – von der ersten Anfrage bis zur
+        besenreinen Übergabe.
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-5 md:grid-cols-2">
+      {team.map((member, index) => (
+        <article class="member surface">
+          <div class="photo">
+            <Image
+              src={member.photo}
+              alt={`Foto von ${member.name}`}
+              widths={[420, 640, 900]}
+              sizes="(min-width: 768px) 580px, 100vw"
+              style={`object-position:${member.position}`}
+            />
+            <span class="role">{member.role}</span>
+            <span class="index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="name heading-display text-metal">{member.name}</h3>
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="hairline h-px" />
+            <p class="mt-5 leading-relaxed text-muted">{member.text}</p>
           </div>
         </article>
       ))}
     </div>
+  </section>
 
-    <CtaBlock showPhone={false} />
-  </PageCard>
+  <!-- call to action -->
+  <section class="wrap pb-20">
+    <CtaPanel />
+  </section>
 </BaseLayout>
+
+<style>
+  /* ---------- contact cards ---------- */
+  .contact {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .contact:hover {
+    border-color: rgb(233 237 242 / 0.35);
+    transform: translateY(-3px);
+  }
+  .arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 18px;
+    height: 18px;
+    color: var(--color-steel);
+    transition:
+      color 0.3s,
+      transform 0.3s;
+  }
+  .contact:hover .arrow {
+    color: #ffffff;
+    transform: translate(2px, -2px);
+  }
+
+  /* ---------- team ---------- */
+  .member {
+    overflow: hidden;
+    transition: border-color 0.4s;
+  }
+  .member:hover {
+    border-color: rgb(233 237 242 / 0.3);
+  }
+  .photo {
+    position: relative;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.55) contrast(1.05) brightness(0.92);
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.6s;
+  }
+  .member:hover .photo :global(img) {
+    transform: scale(1.04);
+    filter: none;
+  }
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgb(11 13 17 / 0.25), transparent 30%),
+      linear-gradient(0deg, rgb(13 15 20 / 0.98) 2%, rgb(13 15 20 / 0.55) 30%, transparent 58%);
+  }
+  .role {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgb(233 237 242 / 0.25);
+    background: rgb(11 13 17 / 0.55);
+    backdrop-filter: blur(6px);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e9edf2;
+  }
+  .index {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgb(233 237 242 / 0.22);
+  }
+  .name {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 18px;
+    z-index: 2;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  }
+  @media (min-width: 768px) {
+    .name {
+      left: 28px;
+      bottom: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact,
+    .photo :global(img) {
+      transition: none;
+    }
+  }
+</style>

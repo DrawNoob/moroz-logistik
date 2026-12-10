@@ -1,5 +1,6 @@
 ---
-import PageCard from '@/components/ui/PageCard.astro';
+import HexIcon from '@/components/ui/HexIcon.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
 import { fullAddress, site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
@@ -15,37 +16,91 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     ],
   }}
 >
-  <PageCard class="max-w-3xl">
-    <h1 class="text-center font-display text-[clamp(1.4rem,3.4vw,2.3rem)] tracking-[0.02em]">
-      Impressum
-    </h1>
-    <div class="mt-6 text-center text-lg leading-relaxed text-[#e4e7eb]">
-      <h2 class="mb-5 font-bold">Angaben gemäß § 5 TMG</h2>
-      <p>
-        <strong>{site.name}</strong>
-        <br />
-        Inhaber / Geschäftsführer: {site.owner}
-        <br />
-        Geschäftsführerin: {site.managingDirector}
-      </p>
-      <p class="mt-6">
-        Telefon:{' '}
-        <a href={site.phone.href} class="hover:text-accent">
-          {site.phone.display}
+  <PageHeader kicker="Rechtliches" title="Impressum" crumb="Impressum" />
+
+  <div class="wrap py-14 md:py-20" data-reveal>
+    <h2 class="field-label">Angaben gemäß § 5 TMG</h2>
+
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      <div class="card surface">
+        <HexIcon name="key" size={44} />
+        <p class="field-label mt-5">Anbieter</p>
+        <p class="mt-2 text-xl font-bold text-text">{site.name}</p>
+        <dl class="mt-3 grid gap-2">
+          <div>
+            <dt class="label">Inhaber / Geschäftsführer</dt>
+            <dd class="text-text">{site.owner}</dd>
+          </div>
+          <div>
+            <dt class="label">Geschäftsführerin</dt>
+            <dd class="text-text">{site.managingDirector}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card surface">
+        <HexIcon name="phone" size={44} />
+        <p class="field-label mt-5">Kontakt</p>
+        <dl class="mt-3 grid gap-2">
+          <div>
+            <dt class="label">Telefon</dt>
+            <dd>
+              <a href={site.phone.href} class="link-silver font-bold text-text">
+                {site.phone.display}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="label">E-Mail</dt>
+            <dd>
+              <a href={`mailto:${site.email}`} class="link-silver font-bold break-all text-text">
+                {site.email}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card surface">
+        <HexIcon name="pin" size={44} />
+        <p class="field-label mt-5">Anschrift</p>
+        <p class="mt-3 font-bold text-text">
+          {site.address.street}
+          <br />
+          {`${site.address.postalCode} ${site.address.city}`}
+        </p>
+        <a
+          href={site.address.mapsUrl}
+          target="_blank"
+          rel="noopener"
+          class="link-silver mt-4 inline-flex items-center gap-1.5 text-sm text-muted"
+          aria-label={`${fullAddress} in Google Maps öffnen`}
+        >
+          In Google Maps öffnen
+          <svg
+            class="size-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
         </a>
-        <br />
-        E-Mail:{' '}
-        <a href={`mailto:${site.email}`} class="hover:text-accent">
-          {site.email}
-        </a>
-      </p>
-      <p class="mt-6">
-        Anschrift:
-        <br />
-        <a href={site.address.mapsUrl} target="_blank" rel="noopener" class="hover:text-accent">
-          {fullAddress}
-        </a>
-      </p>
+      </div>
     </div>
-  </PageCard>
+  </div>
 </BaseLayout>
+
+<style>
+  .card {
+    padding: 26px;
+  }
+  .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+</style>

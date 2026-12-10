@@ -5,6 +5,7 @@ import Gallery from '@/components/home/Gallery.astro';
 import Hero from '@/components/home/Hero.astro';
 import Quote from '@/components/home/Quote.astro';
 import Reviews from '@/components/home/Reviews.astro';
+import ScrollFx from '@/components/home/ScrollFx.astro';
 import Services from '@/components/home/Services.astro';
 import { faq } from '@/data/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -33,6 +34,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
     ],
   }}
 >
+  <ScrollFx />
   <Hero />
   <About />
   <Quote />
